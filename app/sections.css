@@ -85,7 +85,9 @@
 /* ---------- Valores y principios ---------- */
 
 .values {
-  padding: clamp(40px, 5vw, 72px) 0 clamp(24px, 3vw, 40px);
+  /* Abajo deja libre la curva de la hoja de "Cinco ejes", que sube encima. */
+  padding: clamp(40px, 5vw, 72px) 0
+    calc(var(--sheet-radius) + clamp(40px, 5vw, 72px));
   background:
     linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
 }
@@ -308,6 +310,12 @@
 
 .services-heading h2 .services-accent {
   color: var(--accent-strong);
+}
+
+@media (max-width: 760px) {
+  .services-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .services-heading > p {
@@ -985,7 +993,7 @@ main > .contact:last-child {
 
 .contact-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.6fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(26px, 4vw, 64px);
   align-items: end;
   margin-bottom: clamp(34px, 4.6vw, 54px);

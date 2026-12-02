@@ -36,7 +36,7 @@ export type MenuConfig = {
   href: string;
   /* Página completa. */
   page: string;
-  feature: { title: string; text: string; action: string; icons: LucideIcon[] };
+  feature: { title: string; text?: string; action: string; icons: LucideIcon[] };
   groups: { label: string; items: MenuItem[] }[];
 };
 
@@ -155,7 +155,6 @@ const allMenus: MenuConfig[] = [
     page: "/productos",
     feature: {
       title: "Nuestros productos",
-      text: "Elige uno para verlo en acción.",
       action: "Ver todos los productos",
       icons: [Clapperboard, Package, PlayCircle],
     },

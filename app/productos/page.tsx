@@ -14,7 +14,6 @@ export default function ProductsPage() {
       <PageHero
         kicker="Productos"
         title="Nuestros productos"
-        text="Elige uno para verlo en acción."
       />
       <Products showHead={false} className="page-sheet" />
       <PageCta

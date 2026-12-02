@@ -114,7 +114,9 @@ export default function NavMenu({ menu }: { menu: MenuConfig }) {
             ))}
           </span>
           <span className="svc-menu-feature-title">{menu.feature.title}</span>
-          <span className="svc-menu-feature-text">{menu.feature.text}</span>
+          {menu.feature.text ? (
+            <span className="svc-menu-feature-text">{menu.feature.text}</span>
+          ) : null}
           <span className="svc-menu-feature-link">
             {menu.feature.action}
             <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />

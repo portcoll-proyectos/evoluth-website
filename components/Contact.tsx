@@ -173,10 +173,6 @@ export default function Contact() {
       <div className="container">
         <div className="contact-heading">
           <h2 data-reveal>Cuéntanos qué está pasando.</h2>
-          <p data-reveal>
-            Una primera reunión de 45 minutos, sin costo, para entender el
-            problema y acordar el siguiente paso.
-          </p>
         </div>
 
         <div className="contact-card" data-reveal>

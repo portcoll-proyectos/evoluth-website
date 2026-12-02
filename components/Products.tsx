@@ -92,7 +92,6 @@ export default function Products({
           <h2 id="productos-title" data-reveal>
             Nuestros productos
           </h2>
-          <p data-reveal>Elige uno para verlo en acción.</p>
         </div>
         ) : null}
 

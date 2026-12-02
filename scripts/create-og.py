@@ -106,40 +106,40 @@ def build():
     eyebrow_font = load_font(13, 600)
     draw.text(
         (78, 122),
-        "MADUREZ  ·  PROCESOS  ·  TECNOLOGÍA  ·  DATOS  ·  INDUSTRIA",
+        "UNA EMPRESA DE LA CORPORACIÓN EMPRESARIAL ELJURI",
         font=eyebrow_font,
         fill=TEAL_SOFT,
     )
 
     # Titular.
     lines = [
-        ("La confianza", WHITE),
-        ("no se improvisa.", WHITE),
-        ("Se diseña.", TEAL),
+        ("Ordenamos la", WHITE),
+        ("transformación digital", WHITE),
+        ("de tu empresa.", WHITE),
     ]
-    title_size = 74
+    title_size = 66
     title_font = load_font(title_size, 600)
     y = 196
     for text, color in lines:
         draw.text((74, y), text, font=title_font, fill=color, spacing=0)
-        y += 86
+        y += 80
 
     # Línea de acento.
     draw.rectangle([(78, 468), (78 + 68, 470)], fill=(59, 167, 160))
 
     # Bajada.
     sub_font = fit_font(
-        "Consultoría en convergencia digital: madurez, procesos,", 560, 18, 400
+        "Procesos, tecnología, datos y alianzas, con la seguridad", 560, 18, 400
     )
     draw.text(
         (78, 492),
-        "Consultoría en convergencia digital: madurez, procesos,",
+        "Procesos, tecnología, datos y alianzas, con la seguridad",
         font=sub_font,
         fill=MUTED,
     )
     draw.text(
         (78, 518),
-        "tecnología, datos e industria.",
+        "y el cumplimiento incluidos desde el inicio.",
         font=sub_font,
         fill=MUTED,
     )

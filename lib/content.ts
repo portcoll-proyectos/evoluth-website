@@ -5,92 +5,111 @@ export type ServiceIcon =
   | "database"
   | "handshake";
 
-export type ScenarioIcon = "calendar" | "siren" | "branch";
-
 export type Service = {
   slug: string;
   number: string;
   title: string;
+  /* Una línea para el menú de servicios. */
+  tagline: string;
   icon: ServiceIcon;
   summary: string;
   deliverables: string[];
   outcome: string;
 };
 
-export type MethodStep = {
-  number: string;
-  title: string;
-  lead: string;
-  duration: string;
-  outputs: string[];
-};
-
-export type Scenario = {
-  number: string;
-  icon: ScenarioIcon;
-  title: string;
-  body: string;
-  outcome: string;
-};
-
-export type Note = {
-  slug: string;
-  category: string;
-  date: string;
-  reading: string;
-  title: string;
-  excerpt: string;
-  paragraphs: string[];
-};
-
 export const site = {
   name: "Evoluth",
-  claim: "Convergencia digital con criterio.",
+  claim: "Transformación digital con control.",
+  group: "Corporación Empresarial Eljuri",
   description:
-    "Consultoría en convergencia digital: madurez, procesos, tecnología, datos e industria. Conectamos decisiones para que tu organización crezca con control.",
+    "Evoluth es la consultora de transformación digital de la Corporación Empresarial Eljuri. Trabajamos en procesos, tecnología, datos y alianzas, con la seguridad y el cumplimiento incluidos desde el inicio.",
   location: "Quito, Ecuador",
   hours: "Lunes a viernes · 08:30 a 18:00 (GMT-5)",
   coverage: "Ecuador y la región.",
 };
 
 export const nav = [
-  { label: "Servicios", href: "#servicios" },
-  { label: "Método", href: "#metodo" },
-  { label: "Evidencia", href: "#evidencia" },
-  { label: "Escenarios", href: "#escenarios" },
-  { label: "Notas", href: "#notas" },
+  /* `href` lleva a la sección del inicio; `page` es su página completa. */
+  { label: "Valores", href: "/#valores", page: "/valores" },
+  /* Conócenos oculto por ahora: { label: "Conócenos", href: "/#conocenos", page: "/conocenos" }, */
+  { label: "Transformación", href: "/#convergencia", page: "/transformacion" },
+  { label: "Productos", href: "/#productos", page: "/productos" },
 ];
 
-export const heroDomains = [
+/*
+ * Videos. Coloca los archivos en /public/videos y escribe aquí la ruta
+ * (por ejemplo "/videos/quienes-somos.mp4"). Mientras `src` esté vacío se
+ * muestra una portada de marca en su lugar. `poster` es opcional (imagen
+ * fija que se ve antes de que cargue el video).
+ */
+export type VideoItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  src?: string;
+  /* Fragmento corto y sin audio para la vista en línea; si falta se usa `src`. */
+  preview?: string;
+  poster?: string;
+};
+
+export const companyVideos: VideoItem[] = [
   {
-    number: "01",
-    label: "Madurez",
-    full: "Madurez digital",
-    slug: "madurez",
+    slug: "quienes-somos",
+    title: "Quiénes somos",
+    summary: "Qué es Evoluth y por qué la Corporación decidió crearla.",
   },
   {
-    number: "02",
-    label: "Procesos",
-    full: "Convergencia de procesos",
-    slug: "procesos",
+    slug: "como-trabajamos",
+    title: "Cómo trabajamos",
+    summary: "Del diagnóstico al cambio que tu equipo puede sostener.",
   },
   {
-    number: "03",
-    label: "Tecnología",
-    full: "Convergencia tecnológica",
-    slug: "tecnologia",
+    slug: "nuestro-equipo",
+    title: "Nuestro equipo",
+    summary: "Las personas que acompañan cada proyecto.",
+  },
+];
+
+export const products: VideoItem[] = [
+  {
+    slug: "e-process",
+    title: "E-Process",
+    summary: "Levanta, documenta y gestiona los procesos de tu institución.",
+    src: "/videos/e-process.mp4",
+    preview: "/videos/e-process-preview.mp4",
+    poster: "/videos/e-process.webp",
   },
   {
-    number: "04",
-    label: "Datos",
-    full: "Convergencia de datos",
-    slug: "datos",
+    slug: "e-agent",
+    title: "E-Agent",
+    summary: "Agentes virtuales de voz que hacen y atienden llamadas telefónicas por tu empresa.",
+    src: "/videos/e-agent.mp4",
+    preview: "/videos/e-agent-preview.mp4",
+    poster: "/videos/e-agent.webp",
   },
   {
-    number: "05",
-    label: "Industrial",
-    full: "Convergencia industrial",
-    slug: "industrial",
+    slug: "e-query",
+    title: "E-Query",
+    summary: "Detecta a tiempo cuándo un vehículo de tu cartera cambia de dueño y prevén fraudes.",
+    src: "/videos/e-query.mp4",
+    preview: "/videos/e-query-preview.mp4",
+    poster: "/videos/e-query.webp",
+  },
+  {
+    slug: "e-compliance",
+    title: "E-Compliance",
+    summary: "Tu programa de cumplimiento normativo en una sola plataforma.",
+    src: "/videos/e-compliance.mp4",
+    preview: "/videos/e-compliance-preview.mp4",
+    poster: "/videos/e-compliance.webp",
+  },
+  {
+    slug: "infraestructura",
+    title: "Infraestructura",
+    summary: "Cómo funciona la nube de Evoluth: protegida, disponible y lista para crecer.",
+    src: "/videos/infraestructura.mp4",
+    preview: "/videos/infraestructura-preview.mp4",
+    poster: "/videos/infraestructura.webp",
   },
 ];
 
@@ -112,186 +131,119 @@ export const services: Service[] = [
     slug: "madurez",
     number: "01",
     title: "Madurez digital",
+    tagline: "Diagnóstico, hoja de ruta y gestión del cambio.",
     icon: "brain",
     summary:
-      "Desarrollamos la capacidad organizacional para liderar y adoptar el cambio digital.",
+      "Medimos qué tan preparada está tu empresa para cambiar: estrategia, liderazgo y habilidades del equipo. Con ese resultado armamos un plan para cerrar las brechas.",
     deliverables: [
-      "Estrategia digital",
-      "Liderazgo y cultura",
-      "Capacidades y talento digital",
-      "Gestión de innovación",
+      "Diagnóstico de madurez digital",
+      "Estrategia y hoja de ruta",
+      "Plan de capacitación del equipo",
       "Gobierno y gestión del cambio",
     ],
-    outcome: "Una organización que lidera el cambio, no que lo padece.",
+    outcome: "Sabes por dónde empezar y quién lo lidera.",
   },
   {
     slug: "procesos",
     number: "02",
     title: "Convergencia de procesos",
+    tagline: "Procesos claros entre áreas y tareas automatizadas.",
     icon: "workflow",
     summary:
-      "Integramos y optimizamos procesos para generar eficiencia y valor.",
+      "Vemos cómo se hace hoy el trabajo entre áreas, quitamos los pasos que sobran y automatizamos lo repetitivo.",
     deliverables: [
-      "Estandarización",
-      "Integración entre áreas",
-      "Automatización",
-      "Flujos de trabajo digitales",
-      "Mejora continua",
+      "Levantamiento de procesos actuales",
+      "Estandarización entre áreas",
+      "Automatización de tareas repetitivas",
+      "Flujos de aprobación digitales",
+      "Indicadores por proceso",
     ],
-    outcome: "Menos fricción y más capacidad de respuesta.",
+    outcome: "Menos correos preguntando en qué va un trámite.",
   },
   {
     slug: "tecnologia",
     number: "03",
     title: "Convergencia tecnológica",
+    tagline: "Arquitectura, integraciones, nube y ciberseguridad.",
     icon: "cloud",
     summary:
-      "Adoptamos e integramos tecnologías convergentes que habilitan nuevos modelos.",
+      "Revisamos tus sistemas, cómo se conectan y qué tan expuestos están. Te ayudamos a decidir qué mantener, qué integrar y qué reemplazar.",
     deliverables: [
-      "Arquitectura y plataformas integradas",
-      "Nube, IA, IoT y automatización",
-      "Ciberseguridad",
-      "Innovación tecnológica",
-      "Escalabilidad",
+      "Mapa de sistemas e integraciones",
+      "Arquitectura objetivo",
+      "Evaluación de ciberseguridad",
+      "Plan de migración a la nube",
+      "Criterios para elegir proveedores",
     ],
-    outcome: "Tecnología que habilita el negocio, no que lo frena.",
+    outcome: "Una arquitectura que se puede explicar en una página.",
   },
   {
     slug: "datos",
     number: "04",
     title: "Convergencia de datos",
+    tagline: "Gobierno de datos, calidad y tableros de gestión.",
     icon: "database",
     summary:
-      "Gestionamos los datos para decidir con evidencia y no con intuición.",
+      "Definimos quién responde por cada dato, limpiamos lo que se usa para decidir y armamos reportes que la gerencia sí revisa.",
     deliverables: [
-      "Gobierno de datos",
+      "Gobierno de datos y responsables",
       "Calidad e integración de datos",
-      "Analítica e inteligencia de negocios",
-      "Visualización y reporting",
-      "Decisiones basadas en datos",
+      "Tableros e informes de gestión",
+      "Cumplimiento de la LOPDP",
     ],
-    outcome: "Decisiones trazables y evidencia disponible.",
+    outcome: "Una sola cifra de ventas en todas las áreas.",
   },
   {
     slug: "industrial",
     number: "05",
     title: "Convergencia industrial",
+    tagline: "Socios, banca abierta y medios de pago digitales.",
     icon: "handshake",
     summary:
-      "Conectamos la organización con su ecosistema para crear valor e innovación.",
+      "Conectamos tu empresa con socios, proveedores y plataformas del sector: banca abierta, medios de pago o canales digitales que se comparten con otras empresas.",
     deliverables: [
-      "Ecosistemas y plataformas digitales",
-      "Alianzas estratégicas",
-      "Innovación abierta",
-      "Nuevos productos y servicios",
-      "Nuevos modelos de negocio",
+      "Integración con socios y proveedores",
+      "Banca abierta y APIs",
+      "Medios de pago digitales",
+      "Canales digitales compartidos",
     ],
-    outcome: "Nuevos modelos de negocio con respaldo.",
+    outcome: "Integraciones con reglas claras de seguridad y de datos.",
   },
 ];
 
-export const method: MethodStep[] = [
+export const corporateValues = [
   {
-    number: "01",
-    title: "Diagnóstico",
-    lead: "Entrevistamos, revisamos evidencia y priorizamos por impacto.",
-    duration: "2 a 4 semanas",
-    outputs: ["Mapa de hallazgos", "Ruta priorizada", "Criterios de éxito"],
+    title: "Desarrollo de personas",
+    graphic: "personas" as const,
+    body: "Fomentar el crecimiento personal y profesional de nuestros colaboradores. Impulsar el aprendizaje, liderazgo y la generación de oportunidades para potenciar al máximo el talento de nuestro equipo.",
   },
   {
-    number: "02",
-    title: "Diseño",
-    lead: "Definimos controles, roles y decisiones con dueño y evidencia.",
-    duration: "3 a 6 semanas",
-    outputs: ["Modelo de control", "Matriz de responsabilidades", "Plan de implementación"],
+    title: "Disciplina",
+    graphic: "disciplina" as const,
+    body: "Actuar con responsabilidad, orden y compromiso en todo lo que hacemos. La constancia y el cumplimiento de nuestras responsabilidades nos permiten alcanzar nuestras metas con integridad.",
   },
   {
-    number: "03",
-    title: "Implementación",
-    lead: "Acompañamos la puesta en marcha y preparamos la evidencia.",
-    duration: "6 a 16 semanas",
-    outputs: ["Controles operando", "Políticas y procedimientos", "Tablero de seguimiento"],
+    title: "Excelencia",
+    graphic: "excelencia" as const,
+    body: "Implica esforzarse por alcanzar los más altos estándares de calidad en todo lo que hacemos. Se refiere a un compromiso constante por mejorar.",
   },
   {
-    number: "04",
-    title: "Sostenimiento",
-    lead: "Instalamos ciclos de revisión y transferimos criterio al equipo.",
-    duration: "Continuo",
-    outputs: ["Comité de riesgo", "Ciclo de auditoría", "Plan de mejora"],
+    title: "Respeto",
+    graphic: "respeto" as const,
+    body: "Valorar a cada persona, promoviendo un ambiente inclusivo, empático y colaborativo. Escuchamos activamente y reconocemos la diversidad de pensamientos, culturas y experiencias.",
   },
 ];
 
-export const dashboardDomains = [
-  { name: "Madurez", status: "En control", tone: "ok" },
-  { name: "Procesos", status: "En control", tone: "ok" },
-  { name: "Tecnología", status: "En revisión", tone: "warn" },
-  { name: "Datos", status: "En control", tone: "ok" },
-  { name: "Industrial", status: "En revisión", tone: "warn" },
-] as const;
-
-export const scenarios: Scenario[] = [
+export const corporatePrinciples = [
   {
-    number: "01",
-    icon: "calendar",
-    title: "La auditoría ya tiene fecha",
-    body: "Los controles existen, pero la evidencia está dispersa y nadie sabe quién hace qué.",
-    outcome: "Un solo expediente y responsables claros.",
+    title: "Enfoque al cliente",
+    graphic: "cliente" as const,
+    body: "Concebimos a nuestros clientes internos y externos como nuestra razón de ser y principal patrimonio. Nos comprometemos a brindar un servicio de excelencia, enfocado en generar experiencias únicas y duraderas, construyendo relaciones basadas en la confianza, honestidad y beneficio mutuo, con el objetivo de lograr su fidelidad, admiración y preferencia.",
   },
   {
-    number: "02",
-    icon: "siren",
-    title: "El incidente ya ocurrió",
-    body: "Un acceso indebido puso en duda la información y la respuesta se improvisó.",
-    outcome: "Respuesta ensayada y aprendizaje documentado.",
-  },
-  {
-    number: "03",
-    icon: "branch",
-    title: "El proceso creció sin diseño",
-    body: "Más áreas, más sistemas y más excepciones. El proceso funciona por heroísmo.",
-    outcome: "Un flujo medible que no depende de personas.",
-  },
-];
-
-export const notes: Note[] = [
-  {
-    slug: "riesgo-con-criterio",
-    category: "Riesgo",
-    date: "Octubre 2026",
-    reading: "2 min",
-    title: "El riesgo no se elimina: se elige con criterio",
-    excerpt:
-      "Toda organización acepta algún riesgo. El problema empieza cuando ese límite no está escrito.",
-    paragraphs: [
-      "Toda organización convive con riesgo. La pregunta no es cómo eliminarlo, sino cuánto está dispuesta a aceptar para avanzar.",
-      "Un apetito útil no es una frase en un manual. Es una escala con ejemplos: qué riesgo aceptamos sin escalar, cuál exige comité y cuál detiene una iniciativa.",
-    ],
-  },
-  {
-    slug: "proceso-que-nadie-usa",
-    category: "Procesos",
-    date: "Septiembre 2026",
-    reading: "2 min",
-    title: "Un proceso que nadie usa es un riesgo operativo",
-    excerpt:
-      "Documentar un proceso es fácil. Conseguir que se ejecute bajo presión es otro trabajo.",
-    paragraphs: [
-      "Documentar un proceso es fácil. Conseguir que se ejecute cuando hay presión es otro trabajo. La diferencia está en el diseño.",
-      "La adopción no se decreta. Se gana cuando el proceso le ahorra tiempo a quien lo ejecuta.",
-    ],
-  },
-  {
-    slug: "menos-formularios",
-    category: "Datos",
-    date: "Agosto 2026",
-    reading: "2 min",
-    title: "Protección de datos: menos formularios, más decisiones",
-    excerpt:
-      "Cumplir no empieza en un documento. Empieza en cada campo que decides pedir.",
-    paragraphs: [
-      "Muchas organizaciones empiezan revisando documentos. El problema suele estar antes: se recogen datos que no se necesitan y nadie sabe quién puede verlos.",
-      "Cumplir no es llenar un registro. Es poder explicar, en una frase, por qué tratas un dato y hasta cuándo lo conservas.",
-    ],
+    title: "Orgullo de marca",
+    graphic: "marca" as const,
+    body: "Representamos con orgullo y excelencia a las Empresas y sus marcas, conscientes de su impacto positivo en la economía, las comunidades y las familias que generamos empleo. Preservamos con responsabilidad la reputación organizacional, entendiendo que es un activo intangible construido a lo largo del tiempo.",
   },
 ];
 

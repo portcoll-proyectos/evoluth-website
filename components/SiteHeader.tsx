@@ -6,6 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { getLenis } from "@/lib/lenis";
 import { nav, site } from "@/lib/content";
+import NavMenu from "./NavMenu";
+import { navMenus } from "./navMenus";
+
+const mobileNav = [
+  ...nav,
+  /* Servicios oculto por ahora: { label: "Servicios", href: "/#servicios", page: "/servicios" }, */
+];
 
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -133,16 +140,14 @@ export default function SiteHeader() {
           </Link>
 
           <nav className="header-nav" aria-label="Navegación principal">
-            {nav.map((item) => (
-              <Link key={item.href} href={item.href} className="header-nav-link">
-                {item.label}
-              </Link>
+            {navMenus.map((menu) => (
+              <NavMenu key={menu.id} menu={menu} />
             ))}
           </nav>
 
           <div className="header-actions">
-            <Link href="#contacto" className="btn btn-primary header-cta">
-              Agenda un diagnóstico
+            <Link href="/#contacto" className="btn btn-primary header-cta">
+              Contáctanos
               <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
             </Link>
             <button
@@ -180,7 +185,7 @@ export default function SiteHeader() {
           <div className="mobile-menu-inner">
             <p className="mobile-menu-eyebrow">Explora el sitio</p>
             <nav className="mobile-nav" aria-label="Navegación móvil">
-              {nav.map((item, index) => (
+              {mobileNav.map((item, index) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -203,11 +208,11 @@ export default function SiteHeader() {
 
             <div className="mobile-menu-foot">
               <Link
-                href="#contacto"
+                href="/#contacto"
                 className="btn btn-primary mobile-menu-cta"
                 onClick={closeFromLink}
               >
-                Agenda un diagnóstico
+                Contáctanos
                 <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
               </Link>
               <div className="mobile-menu-meta">

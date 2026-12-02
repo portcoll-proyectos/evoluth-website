@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://evoluth.com";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://evoluth.com.ec";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...["valores", "transformacion", "productos"].map((path) => ({
+      url: `${base}/${path}`,
+      lastModified: new Date("2026-12-01"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${base}/privacidad`,
       lastModified: new Date("2026-11-10"),

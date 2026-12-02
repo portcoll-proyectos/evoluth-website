@@ -18,7 +18,8 @@ export default function Footer() {
             />
           </Link>
           <p className="footer-claim">
-            Convergencia digital para crecer con control.
+            Transformación digital con control. Una empresa de la
+            Corporación Empresarial Eljuri.
           </p>
           <Link href="/#contacto" className="footer-cta">
             Agenda un diagnóstico
@@ -31,7 +32,7 @@ export default function Footer() {
           <ul>
             {services.map((service) => (
               <li key={service.slug}>
-                <Link href={`/#servicio-${service.slug}`}>
+                <Link href={`/transformacion#servicio-${service.slug}`}>
                   {service.title}
                 </Link>
               </li>
@@ -43,16 +44,13 @@ export default function Footer() {
           <h3>Compañía</h3>
           <ul>
             <li>
-              <Link href="/#metodo">Método</Link>
+              <Link href="/valores">Valores</Link>
             </li>
             <li>
-              <Link href="/#evidencia">Evidencia</Link>
+              <Link href="/transformacion">Transformación</Link>
             </li>
             <li>
-              <Link href="/#escenarios">Escenarios</Link>
-            </li>
-            <li>
-              <Link href="/#notas">Notas</Link>
+              <Link href="/productos">Productos</Link>
             </li>
             <li>
               <Link href="/#contacto">Contacto</Link>

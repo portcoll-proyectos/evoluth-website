@@ -27,18 +27,19 @@ const montserrat = localFont({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://evoluth.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://evoluth.com.ec";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Evoluth · Convergencia digital",
+    default: "Evoluth · Transformación digital con control",
     template: "%s · Evoluth",
   },
   description:
-    "Consultoría en convergencia digital: madurez, procesos, tecnología, datos e industria. Conectamos decisiones para que tu organización crezca con control.",
+    "Consultora de transformación digital de la Corporación Empresarial Eljuri. Procesos, tecnología, datos y alianzas, con la seguridad y el cumplimiento incluidos desde el inicio.",
   keywords: [
-    "consultoría en convergencia digital Ecuador",
+    "consultoría en transformación digital Ecuador",
+    "Corporación Empresarial Eljuri",
     "madurez digital",
     "transformación digital",
     "convergencia de procesos",
@@ -60,23 +61,23 @@ export const metadata: Metadata = {
     locale: "es_EC",
     url: "/",
     siteName: "Evoluth",
-    title: "Evoluth · La confianza no se improvisa. Se diseña.",
+    title: "Evoluth · Transformación digital con control",
     description:
-      "Madurez digital, procesos, tecnología, datos e industria en un solo sistema de decisiones.",
+      "Consultora de transformación digital de la Corporación Empresarial Eljuri. Procesos, tecnología, datos y alianzas, con la seguridad y el cumplimiento incluidos desde el inicio.",
     images: [
       {
         url: "/og/evoluth-og.png",
         width: 1200,
         height: 630,
-        alt: "Evoluth · La confianza no se improvisa. Se diseña.",
+        alt: "Evoluth · Transformación digital con control",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Evoluth · La confianza no se improvisa. Se diseña.",
+    title: "Evoluth · Transformación digital con control",
     description:
-      "Madurez digital, procesos, tecnología, datos e industria en un solo sistema de decisiones.",
+      "Consultora de transformación digital de la Corporación Empresarial Eljuri. Procesos, tecnología, datos y alianzas, con la seguridad y el cumplimiento incluidos desde el inicio.",
     images: ["/og/evoluth-og.png"],
   },
   robots: {

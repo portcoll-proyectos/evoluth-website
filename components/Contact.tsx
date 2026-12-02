@@ -13,7 +13,6 @@ import {
   Send,
 } from "lucide-react";
 import { serviceOptions, site } from "@/lib/content";
-import SectionHead from "./SectionHead";
 
 type FormValues = {
   nombre: string;
@@ -49,7 +48,7 @@ const steps = [
   {
     number: "01",
     title: "Escribes el contexto",
-    body: "Qué pasa, qué se acerca y qué ya intentaste.",
+    body: "Qué pasa y qué has intentado hasta ahora.",
   },
   {
     number: "02",
@@ -59,7 +58,7 @@ const steps = [
   {
     number: "03",
     title: "Recibes prioridades",
-    body: "Tres ejes y una ruta inicial.",
+    body: "Te enviamos por correo las prioridades y una ruta inicial.",
   },
 ];
 
@@ -172,13 +171,11 @@ export default function Contact() {
   return (
     <section className="contact" id="contacto">
       <div className="container">
-        <SectionHead index="07" label="Contacto" />
-
         <div className="contact-heading">
-          <h2 data-reveal>Cuéntanos qué está en juego.</h2>
+          <h2 data-reveal>Cuéntanos qué está pasando.</h2>
           <p data-reveal>
-            Un diagnóstico inicial de 45 minutos para ordenar el problema y
-            decidir el siguiente paso. Sin costo.
+            Una primera reunión de 45 minutos, sin costo, para entender el
+            problema y acordar el siguiente paso.
           </p>
         </div>
 
@@ -208,12 +205,6 @@ export default function Contact() {
               </div>
             ) : (
               <>
-                <div className="contact-form-head">
-                  <p className="contact-form-eyebrow">Escríbenos</p>
-                  <h3>Empecemos por lo esencial.</h3>
-                  <p>Cuéntanos el contexto.</p>
-                </div>
-
                 <form className="contact-form" onSubmit={onSubmit} noValidate>
                   <div className="form-row">
                     <div className="field">
@@ -316,7 +307,7 @@ export default function Contact() {
                       name="mensaje"
                       rows={5}
                       maxLength={1200}
-                      placeholder="El contexto, la urgencia y qué has intentado hasta ahora."
+                      placeholder="Por ejemplo: tenemos una auditoría en marzo y la evidencia está repartida en varias áreas…"
                       value={values.mensaje}
                       onChange={update("mensaje")}
                       aria-invalid={Boolean(errors.mensaje)}
@@ -423,7 +414,6 @@ export default function Contact() {
 
           <aside className="contact-side">
             <div className="contact-side-head">
-              <span className="contact-side-chip">Diagnóstico inicial</span>
               <p className="contact-side-eyebrow">Cómo funciona</p>
             </div>
 
@@ -455,7 +445,7 @@ export default function Contact() {
             </div>
 
             <p className="contact-side-note">
-              Confidencialidad desde la primera conversación.
+              Lo que nos cuentes queda entre nosotros.
             </p>
 
             <span className="contact-side-mark" aria-hidden="true" />

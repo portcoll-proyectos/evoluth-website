@@ -36,6 +36,12 @@ type ResolvedOptions = Omit<Required<AstralSceneOptions>, "colors"> & {
 export type AstralScene = {
   destroy: () => void;
   update: (next: AstralSceneOptions) => void;
+  /**
+   * Detiene el bucle y dibuja un cuadro exacto en `time` segundos. Con
+   * `loopSeconds` el giro y el parpadeo se ajustan para que el cuadro final
+   * empalme con el primero (bucle perfecto para vídeo).
+   */
+  renderFrame: (time: number, loopSeconds?: number) => void;
 };
 
 type Pulse = {
@@ -173,7 +179,7 @@ export function createAstralScene(
 ): AstralScene {
   const context = canvas.getContext("2d");
   if (!context) {
-    return { destroy: () => {}, update: () => {} };
+    return { destroy: () => {}, update: () => {}, renderFrame: () => {} };
   }
   const ctx = context;
 
@@ -201,6 +207,9 @@ export function createAstralScene(
   let leanYaw = 0;
   let leanPitch = 0;
   let clock = 0;
+  let manual = false;
+  let twinkleRateA = 1.15;
+  let twinkleRateB = 1.05;
   let lastFrame = 0;
   let frame = 0;
   let running = false;
@@ -408,7 +417,7 @@ export function createAstralScene(
 
   /* El bucle y el dibujo se definen más abajo. */
   function start() {
-    if (running) return;
+    if (running || manual) return;
     running = true;
     lastFrame = performance.now();
     frame = requestAnimationFrame(loop);
@@ -455,7 +464,7 @@ export function createAstralScene(
       ctx.fillRect(0, 0, width, height);
     }
 
-    const live = !options.paused && !reduced;
+    const live = manual || (!options.paused && !reduced);
     if (live && delta > 0) {
       yaw += options.spin * delta * 0.32;
     }
@@ -601,7 +610,7 @@ export function createAstralScene(
       const depth = projectZ[index];
       const fade = depthFactor(depth);
       const twinkle = live
-        ? 0.72 + 0.28 * Math.sin(clock * 1.15 + star.phase)
+        ? 0.72 + 0.28 * Math.sin(clock * twinkleRateA + star.phase)
         : 1;
       let boost = 0;
 
@@ -679,7 +688,7 @@ export function createAstralScene(
       const depth = projectZ[index];
       const fade = depthFactor(depth);
       const twinkle = live
-        ? 0.85 + 0.15 * Math.sin(clock * 1.05 + star.phase)
+        ? 0.85 + 0.15 * Math.sin(clock * twinkleRateB + star.phase)
         : 1;
       const x = projectX[index];
       const y = projectY[index];
@@ -784,6 +793,28 @@ export function createAstralScene(
       if (needsRebuild) rebuild();
       resize();
       if (!running) draw(performance.now() / 1000);
+    },
+    renderFrame(time, loopSeconds) {
+      manual = true;
+      stop();
+      const turn = Math.PI * 2;
+      if (loopSeconds && loopSeconds > 0) {
+        const fit = (rate: number) =>
+          (turn * Math.max(1, Math.round((rate * loopSeconds) / turn))) /
+          loopSeconds;
+        const spinRate = options.spin * 0.32;
+        const turns = Math.max(
+          1,
+          Math.round((Math.abs(spinRate) * loopSeconds) / turn)
+        );
+        yaw = (Math.sign(spinRate) || 1) * ((turn * turns) / loopSeconds) * time;
+        twinkleRateA = fit(1.15);
+        twinkleRateB = fit(1.05);
+      } else {
+        yaw = options.spin * 0.32 * time;
+      }
+      clock = time;
+      draw(time, 0);
     },
   };
 }

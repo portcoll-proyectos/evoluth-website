@@ -57,7 +57,7 @@ Los scripts escriben en `public/brand/` y `public/og/`. La carpeta `material/` e
 Crea `.env.local` a partir de este ejemplo:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://evoluth.com
+NEXT_PUBLIC_SITE_URL=https://evoluth.com.ec
 
 RESEND_API_KEY=
 CONTACT_TO_EMAIL=

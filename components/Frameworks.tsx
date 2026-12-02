@@ -2,12 +2,15 @@ import { frameworks } from "@/lib/content";
 
 export default function Frameworks() {
   return (
-    <section className="frameworks" aria-labelledby="frameworks-title">
+    <section
+      className="frameworks"
+      id="normas"
+      aria-labelledby="frameworks-title"
+    >
       <div className="container frameworks-head">
-        <p className="frameworks-kicker">Marcos de referencia</p>
-        <p className="frameworks-title" id="frameworks-title">
-          Trabajamos con estándares que resisten auditoría.
-        </p>
+        <h2 className="frameworks-title" id="frameworks-title">
+          Normas y marcos con los que trabajamos
+        </h2>
       </div>
 
       <div className="marquee">

@@ -58,9 +58,12 @@
   --gutter: clamp(20px, 4.2vw, 64px);
   --section-y: clamp(84px, 10vw, 150px);
   --header-h: 78px;
+  --sheet-radius: clamp(28px, 4vw, 56px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 
   --shadow-float:
     0 18px 50px rgba(5, 10, 15, 0.1), 0 2px 8px rgba(5, 10, 15, 0.05);
@@ -168,7 +171,6 @@ select {
 
 /* Sobre fondos oscuros el anillo cambia de tono para conservar contraste. */
 .hero :focus-visible,
-.method :focus-visible,
 .footer :focus-visible,
 .mobile-menu :focus-visible,
 .not-found :focus-visible {
@@ -360,61 +362,6 @@ select {
   transform: translateX(3px);
 }
 
-/* ---------- Section head ---------- */
-
-.section-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(36px, 5vw, 64px);
-}
-
-.section-head-index {
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-strong);
-}
-
-.section-head-label {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ink-muted);
-}
-
-.section-head-rule {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--line) 0%,
-    rgba(213, 222, 229, 0) 92%
-  );
-}
-
-.section-head.is-inverse {
-  border-bottom-color: var(--on-dark-line);
-}
-
-.section-head.is-inverse .section-head-index {
-  color: var(--accent-light);
-}
-
-.section-head.is-inverse .section-head-label {
-  color: var(--on-dark-muted);
-}
-
-.section-head.is-inverse .section-head-rule {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0) 92%
-  );
-}
-
 /* ---------- Cabecera ---------- */
 
 .site-header {
@@ -478,7 +425,7 @@ select {
 
 .header-nav-link {
   position: relative;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.76);
   transition: color 0.2s var(--ease-soft);
@@ -501,8 +448,17 @@ select {
   color: var(--on-dark);
 }
 
-.header-nav-link:hover::after {
+.header-nav-link:hover::after,
+.header-nav-link.is-current::after {
   transform: scaleX(1);
+}
+
+.header-nav-link.is-current {
+  color: var(--on-dark);
+}
+
+.site-header.is-scrolled .header-nav-link.is-current {
+  color: var(--brand-ink);
 }
 
 .header-actions {
@@ -515,7 +471,7 @@ select {
 .header-cta {
   min-height: 40px;
   padding: 0 17px;
-  font-size: 13px;
+  font-size: 14px;
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.22);
   color: var(--on-dark);
@@ -801,6 +757,15 @@ select {
     scroll-behavior: auto !important;
   }
 
+  /* Hero: se conserva el fundido, se quita el desplazamiento. */
+  .hero-astral,
+  .hero-kicker,
+  .hero-line > span,
+  .hero-actions,
+  .hero-note {
+    animation: hero-fade-soft 400ms ease-out both !important;
+  }
+
   .mobile-menu,
   .mobile-nav-link {
     animation: none;
@@ -885,7 +850,7 @@ select {
 
 .hero-copy {
   min-width: 0;
-  max-width: 760px;
+  max-width: 940px;
   will-change: transform, opacity;
 }
 
@@ -912,11 +877,15 @@ select {
 
 .hero-title {
   margin: 0;
-  font-size: clamp(2.7rem, 5vw, 5rem);
+  font-size: clamp(2.4rem, 3.6vw, 3.6rem);
   font-weight: 600;
   line-height: 0.99;
   letter-spacing: -0.05em;
   color: var(--on-dark);
+}
+
+.hero-accent {
+  color: var(--cian-menta);
 }
 
 .hero-line {
@@ -942,6 +911,10 @@ select {
   animation-delay: 0.26s;
 }
 
+.hero-line:nth-child(4) > span {
+  animation-delay: 0.34s;
+}
+
 .hero-line-accent > span {
   color: var(--accent-light);
 }
@@ -955,20 +928,12 @@ select {
   }
 }
 
-.hero-sub {
-  max-width: 540px;
-  margin-top: clamp(20px, 3vh, 30px);
-  font-size: clamp(15px, 1.15vw, 16.5px);
-  line-height: 1.7;
-  color: rgba(214, 230, 238, 0.67);
-  animation: hero-fade 0.8s var(--ease) 0.38s both;
-}
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: clamp(26px, 3.6vh, 36px);
+  margin-top: clamp(32px, 4.6vh, 48px);
   pointer-events: auto;
   animation: hero-fade 0.8s var(--ease) 0.46s both;
 }
@@ -1005,65 +970,10 @@ select {
   animation: hero-fade 0.8s var(--ease) 0.54s both;
 }
 
-/* Barra de dominios */
-
-.hero-foot {
-  position: relative;
-  z-index: 3;
-  flex: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.hero-foot-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 40px;
-  padding-top: 14px;
-  padding-bottom: 16px;
-}
-
-.hero-foot-label {
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(169, 185, 198, 0.52);
-  white-space: nowrap;
-}
-
-.hero-domains {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px clamp(18px, 2.6vw, 36px);
-}
-
-.hero-domain {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  padding: 2px 0;
-  font-size: 11.5px;
-  color: rgba(226, 238, 244, 0.58);
-  transition: color 0.2s var(--ease-soft);
-}
-
-.hero-domain:hover {
-  color: var(--blanco-puro);
-}
-
-.hero-domain-index {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: rgba(155, 234, 234, 0.42);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-domain-label {
-  font-weight: 500;
-  white-space: nowrap;
+@keyframes hero-fade-soft {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes hero-fade {
@@ -1084,10 +994,6 @@ select {
 
   .hero-inner {
     padding-bottom: 28px;
-  }
-
-  .hero-foot-inner {
-    flex-wrap: wrap;
   }
 }
 
@@ -1112,16 +1018,10 @@ select {
   }
 
   .hero-title {
-    font-size: clamp(2.4rem, 10.6vw, 3.35rem);
+    font-size: clamp(2.1rem, 9.4vw, 2.9rem);
     line-height: 1;
   }
 
-  .hero-sub {
-    max-width: 100%;
-    margin-top: 18px;
-    font-size: 14.5px;
-    line-height: 1.65;
-  }
 
   .hero-actions {
     flex-direction: column;
@@ -1160,31 +1060,6 @@ select {
         transparent 100%
       );
   }
-
-  .hero-foot-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding-top: 12px;
-    padding-bottom: 14px;
-  }
-
-  .hero-foot-label {
-    font-size: 9px;
-  }
-
-  .hero-domains {
-    gap: 6px 16px;
-  }
-
-  .hero-domain {
-    font-size: 10.5px;
-    gap: 5px;
-  }
-
-  .hero-domain-index {
-    display: none;
-  }
 }
 
 @media (max-height: 720px) and (min-width: 1100px) {
@@ -1197,12 +1072,9 @@ select {
   }
 
   .hero-title {
-    font-size: clamp(2.8rem, 4.4vw, 4.2rem);
+    font-size: clamp(2.4rem, 3.6vw, 3.4rem);
   }
 
-  .hero-sub {
-    margin-top: 18px;
-  }
 
   .hero-actions {
     margin-top: 22px;

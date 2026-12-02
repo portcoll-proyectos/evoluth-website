@@ -114,7 +114,7 @@ export const products: VideoItem[] = [
   {
     slug: "infraestructura",
     title: "Infraestructura",
-    summary: "Cómo funciona la nube de Evoluth: protegida, disponible y lista para crecer.",
+    summary: "Arquitectura multicapa (N-capas) orientada a servicios y nativa de la nube (cloud-native).",
     src: "/videos/infraestructura.mp4",
     preview: "/videos/infraestructura-preview.mp4",
     poster: "/videos/infraestructura.webp",

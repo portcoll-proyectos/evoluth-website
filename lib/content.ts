@@ -104,6 +104,14 @@ export const products: VideoItem[] = [
     poster: "/videos/e-compliance.webp",
   },
   {
+    slug: "e-risk",
+    title: "E-Risk",
+    summary: "Identifica, evalúa y da seguimiento a los riesgos de tu institución en un solo lugar.",
+    src: "/videos/e-risk.mp4",
+    preview: "/videos/e-risk-preview.mp4",
+    poster: "/videos/e-risk.webp",
+  },
+  {
     slug: "infraestructura",
     title: "Infraestructura",
     summary: "Cómo funciona la nube de Evoluth: protegida, disponible y lista para crecer.",

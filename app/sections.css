@@ -1808,7 +1808,7 @@ main > .contact:last-child {
 }
 
 .product-panel.is-active {
-  flex-grow: 4;
+  flex-grow: 5;
 }
 
 .product-media {

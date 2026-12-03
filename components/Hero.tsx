@@ -49,9 +49,9 @@ export default function Hero() {
           reach={0.21}
           clustering={0.88}
           chords={0.35}
-          radius={0.42}
+          radius={0.38}
           originX={0.7}
-          originY={0.52}
+          originY={0.46}
           lineOpacity={0.6}
           nodeSize={0.8}
           depthFade={0.9}

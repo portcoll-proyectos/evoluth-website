@@ -21,7 +21,6 @@ export default function Home() {
         <Services />
         <Frameworks />
         <Products />
-        {/* Servicios (<HomeServices />) oculto por ahora. */}
         <Contact />
       </main>
       <Footer />

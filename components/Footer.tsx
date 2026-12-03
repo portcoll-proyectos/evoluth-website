@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { services, site } from "@/lib/content";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
   return (
@@ -9,13 +9,7 @@ export default function Footer() {
       <div className="container footer-top">
         <div className="footer-brand">
           <Link href="/" className="footer-logo" aria-label="Evoluth, inicio">
-            <Image
-              src="/brand/evoluth-wordmark-negative.png"
-              alt="Evoluth"
-              width={512}
-              height={102}
-              sizes="200px"
-            />
+            <BrandLogo tone="negative" />
           </Link>
           <p className="footer-claim">
             Transformación digital con control. Una empresa de la
@@ -27,8 +21,8 @@ export default function Footer() {
           </Link>
         </div>
 
-        <nav className="footer-col" aria-label="Servicios">
-          <h3>Servicios</h3>
+        <nav className="footer-col" aria-label="Ejes de transformación">
+          <h3>Ejes</h3>
           <ul>
             {services.map((service) => (
               <li key={service.slug}>
@@ -51,6 +45,9 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/productos">Productos</Link>
+            </li>
+            <li>
+              <Link href="/indicadores">Indicadores</Link>
             </li>
             <li>
               <Link href="/#contacto">Contacto</Link>

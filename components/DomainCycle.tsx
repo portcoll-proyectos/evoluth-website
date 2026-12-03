@@ -13,6 +13,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BrainCircuit,
+  Play,
   Building2,
   Cloud,
   Database,
@@ -24,8 +25,14 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { services } from "@/lib/content";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { services, type VideoItem } from "@/lib/content";
+import { VideoDialog } from "./VideoMedia";
 import { scrollToElement } from "@/lib/scroll-to";
+import { getLenis } from "@/lib/lenis";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const icons = {
   brain: BrainCircuit,
@@ -86,13 +93,143 @@ function arcPath(from: number, to: number) {
 export default function DomainCycle() {
   const [active, setActive] = useState(-1);
   const [visible, setVisible] = useState(false);
+  const [scrubbed, setScrubbed] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
 
-  /* Entrada: el ciclo se dibuja al entrar en pantalla. */
+  /*
+   * Entrada atada al scroll: el diagrama queda fijo mientras se arma en
+   * orden. Primero el centro, luego los cuatro pilares en rueda (como un
+   * reloj, desde arriba) y al final los cinco ejes, cada uno con el arco
+   * que lo une al siguiente. Al subir, la secuencia retrocede.
+   */
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const wheel = stage.querySelector<HTMLElement>(".domain-wheel");
+    if (!wheel) return;
+
+    const context = gsap.context(() => {
+      const q = gsap.utils.selector(stage);
+      const header = () =>
+        document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 78;
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: stage,
+          /* Centrado en el espacio libre bajo el header; si no cabe, arriba. */
+          start: () => {
+            const free = window.innerHeight - header();
+            return stage.offsetHeight > free
+              ? `top ${header()}px`
+              : `center ${header() + free / 2}px`;
+          },
+          end: () => `+=${Math.round(window.innerHeight * 1.6)}`,
+          pin: true,
+          scrub: 0.5,
+          anticipatePin: 1,
+          refreshPriority: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      /* 1. Tu empresa */
+      tl.fromTo(q(".domain-orbit"), { opacity: 0 }, { opacity: 0.7, duration: 1 }, 0);
+      tl.fromTo(
+        q(".domain-core"),
+        { autoAlpha: 0, scale: 0.4 },
+        { autoAlpha: 1, scale: 1, duration: 1, ease: "back.out(1.8)" },
+        0
+      );
+
+      /* 2. Pilares: saltan uno a uno desde el centro, girando como rueda. */
+      q(".domain-pillar").forEach((element, index) => {
+        const at = point(pillars[index].angle, pillars[index].radius);
+        const pull = () => wheel.offsetWidth / SIZE;
+        tl.fromTo(
+          element,
+          {
+            autoAlpha: 0,
+            scale: 0.4,
+            rotate: -40,
+            x: () => (C - at.x) * pull() * 0.75,
+            y: () => (C - at.y) * pull() * 0.75,
+          },
+          {
+            autoAlpha: 1,
+            scale: 1,
+            rotate: 0,
+            x: 0,
+            y: 0,
+            duration: 0.8,
+            ease: "back.out(2.2)",
+          },
+          1.3 + index * 0.8
+        );
+      });
+
+      /* 3. Ejes en orden; tras cada uno se dibuja el arco hacia el siguiente. */
+      const slots = q(".domain-slot");
+      const arcs = q(".domain-arc");
+      const spokes = q(".domain-spoke-g");
+      const nodeStart = (index: number) => 4.9 + index * 1;
+      /* La punta de flecha se pone cuando el arco termina de dibujarse. */
+      gsap.set(arcs, {
+        strokeDasharray: 1,
+        strokeDashoffset: 1,
+        attr: { "marker-end": "none" },
+      });
+      slots.forEach((slot, index) => {
+        const at = nodeStart(index);
+        tl.fromTo(
+          slot,
+          { autoAlpha: 0, scale: 0.5 },
+          { autoAlpha: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)" },
+          at
+        );
+        const spoke = spokes.find(
+          (element) => element.dataset.index === String(index)
+        );
+        if (spoke) {
+          tl.fromTo(spoke, { opacity: 0 }, { opacity: 1, duration: 0.6 }, at + 0.2);
+        }
+        /* El último arco cierra el ciclo hacia el primer eje. */
+        tl.to(arcs[index], { strokeDashoffset: 0, duration: 0.6 }, at + 0.6);
+        tl.set(
+          arcs[index],
+          { attr: { "marker-end": `url(#domain-arrow-${index})` } },
+          at + 1.15
+        );
+      });
+
+      tl.fromTo(
+        q(".domain-hint-slot"),
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.6 },
+        nodeStart(services.length - 1) + 1.2
+      );
+
+      triggerRef.current = tl.scrollTrigger ?? null;
+    }, stage);
+
+    setVisible(true);
+    setScrubbed(true);
+    ScrollTrigger.refresh();
+
+    return () => {
+      triggerRef.current = null;
+      context.revert();
+    };
+  }, []);
+
+  /* Con movimiento reducido: el ciclo aparece con fundidos al entrar en pantalla. */
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -118,7 +255,24 @@ export default function DomainCycle() {
         setVisible(true);
         setActive(index);
         const stage = stageRef.current;
-        if (stage) window.setTimeout(() => scrollToElement(stage), 150);
+        if (stage) {
+          window.setTimeout(() => {
+            /* Con la secuencia atada al scroll, vamos a su final (todo visible). */
+            if (!triggerRef.current) return scrollToElement(stage);
+            /* Las fuentes cambian las alturas: se recalcula antes de medir. */
+            const fontsReady = document.fonts?.ready ?? Promise.resolve();
+            void fontsReady.then(() => {
+              const trigger = triggerRef.current;
+              if (!trigger) return;
+              ScrollTrigger.refresh();
+              const lenis = getLenis();
+              /* Lenis debe medir de nuevo: el pin alarga la página. */
+              lenis?.resize();
+              if (lenis) lenis.scrollTo(trigger.end, { duration: 1.1 });
+              else window.scrollTo({ top: trigger.end, behavior: "smooth" });
+            });
+          }, 150);
+        }
       }
     };
     openFromHash();
@@ -132,6 +286,70 @@ export default function DomainCycle() {
 
   const select = (index: number) =>
     setActive((current) => (current === index ? -1 : index));
+
+  /* Video del eje: el hover muestra el resumen; el clic, el video. */
+  const [video, setVideo] = useState<VideoItem | null>(null);
+  const openVideo = (index: number) => {
+    const item = services[index];
+    setVideo({
+      slug: `eje-${item.slug}`,
+      title: item.title,
+      summary: item.summary,
+      src: item.video,
+      poster: item.poster,
+    });
+  };
+
+  /*
+   * Escritorio con ratón: el panel se abre al pasar el cursor por un eje y
+   * se cierra al salir de toda la zona del diagrama (no del círculo, porque
+   * la rueda se desplaza al abrir y el círculo deja de estar bajo el cursor).
+   */
+  const hoverable = useRef(false);
+  const activeRef = useRef(active);
+  activeRef.current = active;
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const shiftedAt = useRef(0);
+
+  useEffect(() => {
+    const query = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 1024px)"
+    );
+    const update = () => {
+      hoverable.current = query.matches;
+    };
+    update();
+    query.addEventListener("change", update);
+    return () => {
+      query.removeEventListener("change", update);
+      window.clearTimeout(hoverTimer.current);
+      window.clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  const hoverNode = (index: number) => {
+    if (!hoverable.current) return;
+    window.clearTimeout(closeTimer.current);
+    window.clearTimeout(hoverTimer.current);
+    /* Mientras la rueda se desplaza, otro círculo puede pasar bajo el cursor. */
+    if (performance.now() - shiftedAt.current < 500) return;
+    hoverTimer.current = window.setTimeout(() => {
+      if (activeRef.current < 0) shiftedAt.current = performance.now();
+      setActive(index);
+    }, 90);
+  };
+
+  const leaveNode = () => window.clearTimeout(hoverTimer.current);
+
+  const leaveStage = () => {
+    if (!hoverable.current) return;
+    window.clearTimeout(hoverTimer.current);
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setActive(-1), 350);
+  };
+
+  const enterStage = () => window.clearTimeout(closeTimer.current);
   const step = (delta: number) =>
     setActive((current) => (current + delta + services.length) % services.length);
 
@@ -144,18 +362,23 @@ export default function DomainCycle() {
   }, [open, active]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Escape" && open) {
+    /* Escape con el video abierto solo cierra el video. */
+    if (event.key === "Escape" && open && !video) {
       setActive(-1);
     }
   };
 
   return (
+    /* El contenedor externo es de React; GSAP fija (pin) solo el interno. */
+    <div className="domain-cycle-host">
     <div
       ref={stageRef}
       className={`domain-cycle${visible ? " is-visible" : ""}${
-        open ? " is-open" : ""
-      }`}
+        scrubbed ? " is-scrubbed" : ""
+      }${open ? " is-open" : ""}`}
       onKeyDown={onKeyDown}
+      onPointerEnter={enterStage}
+      onPointerLeave={leaveStage}
       style={
         {
           "--domain-fill": color.fill,
@@ -230,8 +453,8 @@ export default function DomainCycle() {
               const a = point(angle, CENTER + 8);
               const b = point(angle, RING - NODE - 6);
               return (
+                <g key={item.slug} className="domain-spoke-g" data-index={index}>
                 <line
-                  key={item.slug}
                   x1={a.x}
                   y1={a.y}
                   x2={b.x}
@@ -241,6 +464,7 @@ export default function DomainCycle() {
                   }`}
                   stroke={palette[index].fill}
                 />
+                </g>
               );
             })}
           </svg>
@@ -270,16 +494,18 @@ export default function DomainCycle() {
             const at = point(nodeAngle(index), RING);
             const isActive = active === index;
             return (
-              <button
+              <div
                 key={item.slug}
+                className="domain-slot"
+                style={{ left: pct(at.x), top: pct(at.y) }}
+              >
+              <button
                 type="button"
                 className={`domain-node${isActive ? " is-active" : ""}${
                   open && !isActive ? " is-dimmed" : ""
                 }`}
                 style={
                   {
-                    left: pct(at.x),
-                    top: pct(at.y),
                     "--node-fill": palette[index].fill,
                     "--node-ink": palette[index].ink,
                     "--stagger": `var(--stagger-${index})`,
@@ -287,7 +513,17 @@ export default function DomainCycle() {
                 }
                 aria-expanded={isActive}
                 aria-controls="domain-detail"
-                onClick={() => select(index)}
+                onPointerEnter={() => hoverNode(index)}
+                onPointerLeave={leaveNode}
+                onClick={() => {
+                  /* Con hover el panel ya está abierto: el clic abre el video. */
+                  if (hoverable.current) {
+                    setActive(index);
+                    openVideo(index);
+                  } else {
+                    select(index);
+                  }
+                }}
               >
                 <span className="domain-node-number">{index + 1}</span>
                 <span className="domain-node-title">{item.title}</span>
@@ -297,13 +533,22 @@ export default function DomainCycle() {
                   aria-hidden="true"
                 />
               </button>
+              </div>
             );
           })}
         </div>
 
-        <p className="domain-hint" aria-hidden={open}>
-          Pulsa un eje para ver qué incluye
-        </p>
+        <div className="domain-hint-slot">
+          <p className="domain-hint" aria-hidden={open}>
+            <span className="domain-hint-touch">
+              Pulsa un eje para ver qué incluye
+            </span>
+            <span className="domain-hint-hover">
+              Pasa el cursor por un eje para ver qué incluye y haz clic para
+              ver su video
+            </span>
+          </p>
+        </div>
       </div>
 
       <div
@@ -353,6 +598,15 @@ export default function DomainCycle() {
               <p>{service.outcome}</p>
             </div>
 
+            <button
+              type="button"
+              className="btn btn-primary domain-detail-watch"
+              onClick={() => openVideo(active)}
+            >
+              <Play size={16} strokeWidth={2} aria-hidden="true" />
+              Ver video
+            </button>
+
             <div className="domain-detail-foot">
               <Link className="text-link" href="#contacto">
                 Hablemos de este eje
@@ -378,6 +632,9 @@ export default function DomainCycle() {
           </div>
         ) : null}
       </div>
+
+      <VideoDialog item={video} onClose={() => setVideo(null)} />
+    </div>
     </div>
   );
 }

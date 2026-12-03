@@ -1,20 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { getLenis } from "@/lib/lenis";
 import { nav, site } from "@/lib/content";
 import NavMenu from "./NavMenu";
 import { navMenus } from "./navMenus";
+import BrandLogo from "@/components/BrandLogo";
 
 const mobileNav = [
   ...nav,
-  /* Servicios oculto por ahora: { label: "Servicios", href: "/#servicios", page: "/servicios" }, */
 ];
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -119,30 +120,23 @@ export default function SiteHeader() {
       >
         <div className="container header-inner">
           <Link className="brand" href="/" aria-label="Evoluth, inicio">
-            <Image
-              src="/brand/evoluth-wordmark-positive.png"
-              alt=""
-              width={512}
-              height={102}
-              priority
-              sizes="180px"
-              className="brand-logo brand-logo-positive"
-            />
-            <Image
-              src="/brand/evoluth-wordmark-negative.png"
-              alt=""
-              width={512}
-              height={102}
-              priority
-              sizes="180px"
-              className="brand-logo brand-logo-negative"
-            />
+            <BrandLogo tone="positive" alt="" className="brand-logo brand-logo-positive" />
+            <BrandLogo tone="negative" alt="" className="brand-logo brand-logo-negative" />
           </Link>
 
           <nav className="header-nav" aria-label="Navegación principal">
             {navMenus.map((menu) => (
               <NavMenu key={menu.id} menu={menu} />
             ))}
+            <Link
+              href="/indicadores"
+              className={`header-nav-link${
+                pathname === "/indicadores" ? " is-current" : ""
+              }`}
+              aria-current={pathname === "/indicadores" ? "page" : undefined}
+            >
+              Indicadores
+            </Link>
           </nav>
 
           <div className="header-actions">

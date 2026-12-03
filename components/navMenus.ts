@@ -53,12 +53,12 @@ const valueIcons: Record<string, LucideIcon> = {
 const serviceIconList = services.map((service) => serviceIcons[service.icon]);
 
 /* Opciones ocultas por ahora; quitarlas de aquí las vuelve a mostrar. */
-const hiddenMenus = new Set(["conocenos", "servicios"]);
+const hiddenMenus = new Set<string>(["conocenos"]);
 
 const allMenus: MenuConfig[] = [
   {
     id: "valores",
-    label: "Valores",
+    label: "Trayectoria",
     href: "/#valores",
     page: "/valores",
     feature: {
@@ -166,29 +166,6 @@ const allMenus: MenuConfig[] = [
           text: product.summary,
           href: `/productos#${product.slug}`,
           icon: Package,
-        })),
-      },
-    ],
-  },
-  {
-    id: "servicios",
-    label: "Servicios",
-    href: "/#servicios",
-    page: "/servicios",
-    feature: {
-      title: "Transformación digital con control",
-      text: "Cinco ejes que trabajan juntos. Conoce cada uno.",
-      action: "Ver todos los servicios",
-      icons: serviceIconList,
-    },
-    groups: [
-      {
-        label: "Servicios",
-        items: services.map((service) => ({
-          title: service.title,
-          text: service.tagline,
-          href: `/servicios#${service.slug}`,
-          icon: serviceIcons[service.icon],
         })),
       },
     ],

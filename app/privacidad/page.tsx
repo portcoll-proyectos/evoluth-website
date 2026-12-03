@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Footer from "@/components/Footer";
+import BrandLogo from "@/components/BrandLogo";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
@@ -17,15 +17,7 @@ export default function PrivacyPage() {
       <header className="legal-header">
         <div className="container legal-header-inner">
           <Link href="/" aria-label="Evoluth, inicio">
-            <Image
-              src="/brand/evoluth-wordmark-positive.png"
-              alt="Evoluth"
-              width={512}
-              height={102}
-              sizes="160px"
-              priority
-              className="legal-logo"
-            />
+            <BrandLogo tone="positive" className="legal-logo" />
           </Link>
           <Link href="/" className="legal-back">
             <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />

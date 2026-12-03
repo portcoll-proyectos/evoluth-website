@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "./SiteHeader";
+import AstralShell from "./AstralShell";
 import Footer from "./Footer";
 
 /* Estructura común de las subpáginas: encabezado oscuro, contenido y cierre. */
@@ -31,10 +32,38 @@ export function PageHero({
 }) {
   return (
     <section className="page-hero" aria-labelledby="page-hero-title">
-      <div className="container">
-        <p className="hero-kicker">{kicker}</p>
+      {/* Fondo: la red del inicio vista como un horizonte que gira despacio. */}
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="page-hero-astral" aria-hidden="true">
+        <AstralShell
+          colors={["#4FB8B2", "#C8F8F4"]}
+          backgroundColor="transparent"
+          nodes={1500}
+          connections={4}
+          reach={0.2}
+          clustering={0.88}
+          chords={0.3}
+          radius={0.95}
+          originX={0.74}
+          originY={-0.32}
+          lineOpacity={0.55}
+          nodeSize={0.8}
+          depthFade={0.9}
+          spin={0.35}
+          tilt={22}
+          draggable={false}
+          hoverRadius={0.12}
+          hoverBoost={0.7}
+          pulseSpeed={1}
+          seed={21}
+          dpr={1.5}
+        />
+      </div>
+
+      <div className="container page-hero-inner">
+        <p className="hero-kicker page-hero-kicker">{kicker}</p>
         <h1 id="page-hero-title" className="page-hero-title">
-          {title}
+          <span className="page-hero-rise">{title}</span>
         </h1>
         {text ? <p className="page-hero-text">{text}</p> : null}
       </div>

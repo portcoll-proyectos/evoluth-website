@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function NotFound() {
   return (
@@ -8,14 +8,7 @@ export default function NotFound() {
       <div className="not-found-grid" aria-hidden="true" />
       <div className="container not-found-inner">
         <Link href="/" aria-label="Evoluth, inicio" className="not-found-logo">
-          <Image
-            src="/brand/evoluth-wordmark-negative.png"
-            alt="Evoluth"
-            width={512}
-            height={102}
-            sizes="180px"
-            priority
-          />
+          <BrandLogo tone="negative" />
         </Link>
 
         <p className="not-found-code">404</p>

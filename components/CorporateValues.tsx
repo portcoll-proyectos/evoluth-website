@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { corporatePrinciples, corporateValues, site } from "@/lib/content";
+import BrandLogo from "@/components/BrandLogo";
 
 function CheckList({ label, items }: { label: string; items: { title: string }[] }) {
   return (
@@ -34,14 +34,7 @@ export default function CorporateValues() {
 
           <div className="values-detail">
             <div className="values-brand">
-              <Image
-                src="/brand/evoluth-wordmark-negative.png"
-                alt="Evoluth"
-                width={512}
-                height={102}
-                sizes="160px"
-                className="values-logo"
-              />
+              <BrandLogo tone="negative" className="values-logo" />
               <p>
                 Parte de la {site.group}
               </p>

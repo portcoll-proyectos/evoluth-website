@@ -9,12 +9,15 @@ export type Service = {
   slug: string;
   number: string;
   title: string;
-  /* Una línea para el menú de servicios. */
+  /* Una línea para el submenú del header. */
   tagline: string;
   icon: ServiceIcon;
   summary: string;
   deliverables: string[];
   outcome: string;
+  /* Video del eje (se abre al hacer clic). Sin `video` se ve una portada. */
+  video?: string;
+  poster?: string;
 };
 
 export const site = {
@@ -30,10 +33,12 @@ export const site = {
 
 export const nav = [
   /* `href` lleva a la sección del inicio; `page` es su página completa. */
-  { label: "Valores", href: "/#valores", page: "/valores" },
+  { label: "Trayectoria", href: "/#valores", page: "/valores" },
   /* Conócenos oculto por ahora: { label: "Conócenos", href: "/#conocenos", page: "/conocenos" }, */
   { label: "Transformación", href: "/#convergencia", page: "/transformacion" },
   { label: "Productos", href: "/#productos", page: "/productos" },
+  /* Sin sección en el inicio: lleva directo a su página. */
+  { label: "Indicadores", href: "/indicadores", page: "/indicadores" },
 ];
 
 /*
@@ -112,6 +117,16 @@ export const products: VideoItem[] = [
     poster: "/videos/e-risk.webp",
   },
   {
+    slug: "e-shield-control",
+    title: "E-Shield Control",
+    summary: "Sistema de gestión de seguridad de la información (SGSI) para proteger y controlar los activos de información.",
+  },
+  {
+    slug: "e-list",
+    title: "E-List",
+    summary: "Búsqueda de personas naturales o jurídicas en listas de observados.",
+  },
+  {
     slug: "infraestructura",
     title: "Infraestructura",
     summary: "Arquitectura multicapa (N-capas) orientada a servicios y nativa de la nube (cloud-native).",
@@ -120,6 +135,23 @@ export const products: VideoItem[] = [
     poster: "/videos/infraestructura.webp",
   },
 ];
+
+/*
+ * Presentación de Indicadores. Cada diapositiva se exporta del PowerPoint
+ * como imagen en /public/indicadores (por ejemplo
+ * "/indicadores/diapositiva-01.webp"). Sin diapositivas se ve una portada.
+ */
+export type Deck = {
+  title: string;
+  slides: string[];
+  /* Opcional: PDF para descargar la presentación completa. */
+  pdf?: string;
+};
+
+export const indicatorsDeck: Deck = {
+  title: "Evoluth en indicadores",
+  slides: [],
+};
 
 export const frameworks = [
   "ISO 31000",

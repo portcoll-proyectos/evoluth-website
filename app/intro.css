@@ -1,0 +1,390 @@
+/* ---------- Pantalla de entrada (IntroLoader) ---------- */
+
+/* Mientras el loader está arriba, la página espera: sus entradas CSS se
+   quedan en el primer fotograma y arrancan al levantarse la cortina. */
+html.intro-active {
+  overflow: hidden;
+}
+
+html.intro-active body > :not(.intro) *,
+html.intro-active body > :not(.intro) *::before,
+html.intro-active body > :not(.intro) *::after {
+  animation-play-state: paused !important;
+}
+
+.intro {
+  --intro-bg: #050a0f;
+  --intro-bg-2: #0b1c29;
+  --intro-ink: #ffffff;
+  --intro-muted: #a9b9c6;
+  --intro-line: rgba(255, 255, 255, 0.14);
+  --intro-glow: rgba(59, 167, 160, 0.32);
+  --intro-chip: rgba(255, 255, 255, 0.06);
+  --intro-eljuri: #ffffff;
+  --intro-mx: 50%;
+  --intro-my: 50%;
+  --intro-rx: 0deg;
+  --intro-ry: 0deg;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 50% 45%, var(--intro-bg-2), transparent 75%),
+    var(--intro-bg);
+  color: var(--intro-ink);
+  clip-path: inset(0 0 0 0);
+  transition:
+    background-color 500ms var(--ease),
+    color 500ms var(--ease);
+  /* Sin JavaScript, se retira sola para no bloquear la página. */
+  animation: intro-failsafe 0s linear 9s forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: intro-fade 1.2s var(--ease) 0.15s forwards;
+}
+
+/* Foco de luz que sigue al cursor. */
+.intro-spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--intro-mx) var(--intro-my),
+    var(--intro-glow),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(26px, 4vh, 40px);
+  padding: 24px;
+  perspective: 900px;
+}
+
+/* Los logos se inclinan hacia el cursor. */
+.intro-logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+  transform: rotateX(var(--intro-rx)) rotateY(var(--intro-ry));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.intro-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition:
+    transform 320ms var(--ease-out-strong),
+    filter 320ms var(--ease-out-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-logo:hover {
+    transform: translateZ(40px) scale(1.06);
+    filter: drop-shadow(0 0 22px rgba(120, 230, 230, 0.55));
+  }
+}
+
+/* Logo de la Corporación: entra girando dentro de un anillo. */
+.intro-logo-eljuri {
+  justify-content: center;
+  width: clamp(120px, 15vw, 190px);
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: intro-pop 900ms var(--ease-out-strong) 0.25s forwards;
+}
+
+.intro-eljuri-mark {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--intro-eljuri);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: background-color 500ms var(--ease);
+}
+
+.intro-placeholder {
+  display: grid;
+  place-items: center;
+  width: 66%;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--intro-line);
+  border-radius: 18px;
+  background: var(--intro-chip);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--intro-muted);
+}
+
+/* Separador que se dibuja con un punto de luz que lo recorre. */
+.intro-divider {
+  position: relative;
+  width: 1.5px;
+  height: clamp(110px, 14vw, 170px);
+  background: var(--intro-line);
+  transform: scaleY(0);
+  animation: intro-grow 700ms var(--ease-out-strong) 0.55s forwards;
+}
+
+.intro-divider span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 5px;
+  height: 22px;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: linear-gradient(180deg, transparent, #78e6e6, transparent);
+  animation: intro-travel 1.8s var(--ease-in-out-strong) 1.2s infinite;
+  opacity: 0;
+}
+
+.intro-logo-evoluth {
+  gap: clamp(16px, 2.2vw, 28px);
+}
+
+.intro-word {
+  position: relative;
+  display: block;
+  width: clamp(250px, 34vw, 470px);
+  clip-path: inset(0 100% 0 0);
+  animation: intro-wipe 900ms var(--ease-out-strong) 1.15s forwards;
+}
+
+.intro-word img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro-caption {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--intro-muted);
+  opacity: 0;
+  animation: intro-fade 800ms var(--ease) 1.5s forwards;
+}
+
+.intro-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(300px, 70vw);
+  opacity: 0;
+  animation: intro-fade 600ms var(--ease) 0.4s forwards;
+}
+
+.intro-bar {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--intro-line);
+}
+
+.intro-bar span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #12405e, #3ba7a0, #78e6e6);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.intro-count {
+  min-width: 4ch;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--intro-ink);
+}
+
+.intro-tools {
+  position: absolute;
+  top: clamp(16px, 3vw, 28px);
+  right: clamp(16px, 3vw, 28px);
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  animation: intro-fade 600ms var(--ease) 0.6s forwards;
+}
+
+.intro-tool {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--intro-line);
+  border-radius: 999px;
+  background: var(--intro-chip);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--intro-ink);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    scale 160ms var(--ease-out-strong);
+}
+
+.intro-tool:active {
+  scale: 0.95;
+}
+
+.intro-tool:focus-visible {
+  outline: 2px solid #3ba7a0;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-tool:hover {
+    border-color: #3ba7a0;
+  }
+}
+
+/* Salida: el contenido se aleja y la cortina sube. */
+.intro.is-leaving {
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 760ms var(--ease-in-out-strong) 180ms;
+}
+
+.intro.is-leaving .intro-stage {
+  transform: translateY(-28px) scale(0.96);
+  opacity: 0;
+  transition:
+    transform 500ms var(--ease-out-strong),
+    opacity 400ms ease;
+}
+
+.intro.is-leaving .intro-tools {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes intro-travel {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 22px);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-wipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-logos {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .intro-divider {
+    width: 64px;
+    height: 1.5px;
+    transform: scaleX(0);
+    animation-name: intro-grow-x;
+  }
+
+  .intro-divider span {
+    display: none;
+  }
+}
+
+@keyframes intro-grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .intro * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .intro {
+    animation: intro-failsafe 0s linear 9s forwards !important;
+  }
+
+  .intro-logos {
+    transform: none;
+  }
+
+  .intro.is-leaving {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+}

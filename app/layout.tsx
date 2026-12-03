@@ -3,8 +3,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./sections.css";
 import "./pages.css";
+import "./intro.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollAnimations from "@/components/ScrollAnimations";
+import IntroLoader, { introBootScript } from "@/components/IntroLoader";
 
 const montserrat = localFont({
   src: [
@@ -98,8 +100,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-EC" className={montserrat.variable}>
+    <html lang="es-EC" className={montserrat.variable} suppressHydrationWarning>
       <body>
+        {/* Decide antes del primer pintado si se muestra la entrada y con qué tema. */}
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
+        <IntroLoader />
         <SmoothScroll />
         <ScrollAnimations />
         {children}

@@ -1,16 +1,60 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import {
+  CarFront,
+  Cloud,
+  Gauge,
+  Headset,
+  LockKeyhole,
+  Package,
+  Play,
+  ShieldCheck,
+  UserSearch,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { products, type VideoItem } from "@/lib/content";
 import { InlineVideo, VideoDialog, VideoPlaceholder } from "./VideoMedia";
 import SectionMore from "./SectionMore";
+import PanelNetwork from "./PanelNetwork";
 import { scrollToElement } from "@/lib/scroll-to";
 import { useHashTarget } from "@/lib/use-hash-target";
 
+/* Ícono de cada producto en su franja. */
+const productIcons: Record<string, LucideIcon> = {
+  "e-process": Workflow,
+  "e-agent": Headset,
+  "e-query": CarFront,
+  "e-compliance": ShieldCheck,
+  "e-risk": Gauge,
+  "e-shield-control": LockKeyhole,
+  "e-list": UserSearch,
+  infraestructura: Cloud,
+};
+
+/* Tonos de marca que se alternan entre franjas. */
+const tones = [
+  "#12405E",
+  "#1E7A74",
+  "#255E7C",
+  "#17605C",
+  "#2D6E91",
+  "#1F5560",
+  "#284B6B",
+  "#3B5A6E",
+];
+
 /*
- * Paneles en fila: uno abierto con su video y los demás como franjas
- * con el nombre en vertical. En móvil la fila pasa a ser una columna.
+ * Paneles en fila: el abierto muestra su video enmarcado y, debajo, el
+ * texto; los demás son franjas de color con ícono y nombre en vertical.
+ * En móvil la fila pasa a ser una columna.
  */
 export default function Products({
   showHead = true,
@@ -103,13 +147,17 @@ export default function Products({
           {products.map((item, index) => {
             const isActive = index === active;
             const infoId = `producto-${item.slug}`;
+            const Icon = productIcons[item.slug] ?? Package;
             return (
               <li
                 key={item.slug}
                 className={`product-panel${isActive ? " is-active" : ""}`}
+                style={{ "--tone": tones[index % tones.length] } as CSSProperties}
                 data-reveal-item
                 onMouseEnter={() => hoverOpen(index)}
               >
+                <PanelNetwork seed={index + 1} />
+
                 <div className="product-media">
                   {item.src ? (
                     <InlineVideo
@@ -131,6 +179,12 @@ export default function Products({
                   aria-controls={infoId}
                   onClick={() => setActive(index)}
                 >
+                  <Icon
+                    className="product-trigger-icon"
+                    size={22}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
                   <span className="product-trigger-label">{item.title}</span>
                 </button>
 

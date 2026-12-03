@@ -26,11 +26,6 @@ const explore = [
     text: "Los cinco ejes y cómo se conectan.",
   },
   {
-    href: "/servicios",
-    title: "Servicios",
-    text: "Qué entregamos en cada eje.",
-  },
-  {
     href: "/productos",
     title: "Productos",
     text: "Mira cada producto en acción.",

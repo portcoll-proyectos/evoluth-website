@@ -8,6 +8,7 @@ import {
   type CSSProperties,
 } from "react";
 import {
+  BrainCircuit,
   CarFront,
   Cloud,
   Gauge,
@@ -36,6 +37,7 @@ const productIcons: Record<string, LucideIcon> = {
   "e-risk": Gauge,
   "e-shield-control": LockKeyhole,
   "e-list": UserSearch,
+  "ia-local": BrainCircuit,
   infraestructura: Cloud,
 };
 
@@ -49,6 +51,7 @@ const tones = [
   "#1F5560",
   "#284B6B",
   "#3B5A6E",
+  "#1A6B70",
 ];
 
 /*

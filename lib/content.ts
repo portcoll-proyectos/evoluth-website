@@ -120,11 +120,25 @@ export const products: VideoItem[] = [
     slug: "e-shield-control",
     title: "E-Shield Control",
     summary: "Sistema de gestión de seguridad de la información (SGSI) para proteger y controlar los activos de información.",
+    src: "/videos/e-shield-control.mp4",
+    preview: "/videos/e-shield-control-preview.mp4",
+    poster: "/videos/e-shield-control.webp",
   },
   {
     slug: "e-list",
     title: "E-List",
     summary: "Búsqueda de personas naturales o jurídicas en listas de observados.",
+    src: "/videos/e-list.mp4",
+    preview: "/videos/e-list-preview.mp4",
+    poster: "/videos/e-list.webp",
+  },
+  {
+    slug: "ia-local",
+    title: "Inteligencia Artificial Local",
+    summary: "Inteligencia artificial dentro de la red de tu empresa: tus datos no salen.",
+    src: "/videos/ia-local.mp4",
+    preview: "/videos/ia-local-preview.mp4",
+    poster: "/videos/ia-local.webp",
   },
   {
     slug: "infraestructura",
@@ -182,6 +196,8 @@ export const services: Service[] = [
       "Gobierno y gestión del cambio",
     ],
     outcome: "Sabes por dónde empezar y quién lo lidera.",
+    video: "/videos/eje-madurez.mp4",
+    poster: "/videos/eje-madurez.webp",
   },
   {
     slug: "procesos",
@@ -199,6 +215,8 @@ export const services: Service[] = [
       "Indicadores por proceso",
     ],
     outcome: "Menos correos preguntando en qué va un trámite.",
+    video: "/videos/eje-procesos.mp4",
+    poster: "/videos/eje-procesos.webp",
   },
   {
     slug: "tecnologia",
@@ -216,6 +234,8 @@ export const services: Service[] = [
       "Criterios para elegir proveedores",
     ],
     outcome: "Una arquitectura que se puede explicar en una página.",
+    video: "/videos/infraestructura.mp4",
+    poster: "/videos/infraestructura.webp",
   },
   {
     slug: "datos",
@@ -232,6 +252,8 @@ export const services: Service[] = [
       "Cumplimiento de la LOPDP",
     ],
     outcome: "Una sola cifra de ventas en todas las áreas.",
+    video: "/videos/eje-datos.mp4",
+    poster: "/videos/eje-datos.webp",
   },
   {
     slug: "industrial",
@@ -248,6 +270,8 @@ export const services: Service[] = [
       "Canales digitales compartidos",
     ],
     outcome: "Integraciones con reglas claras de seguridad y de datos.",
+    video: "/videos/eje-industrial.mp4",
+    poster: "/videos/eje-industrial.webp",
   },
 ];
 

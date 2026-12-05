@@ -42,7 +42,6 @@ export default function AboutPage() {
             grupo Eljuri.
           </>
         }
-        text="De dónde venimos dentro de la Corporación Empresarial Eljuri, cómo trabajamos y las soluciones que desarrollamos."
       />
       <div className="page-hero-follow">
         <CompanyVideos showHead={false} />

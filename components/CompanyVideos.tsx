@@ -92,7 +92,6 @@ export default function CompanyVideos({
             <h2 id="conocenos-title" data-reveal>
               Conoce Evoluth
             </h2>
-            <p data-reveal>{companyVideo.summary}</p>
           </div>
         ) : null}
 

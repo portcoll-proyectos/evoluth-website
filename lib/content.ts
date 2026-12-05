@@ -61,8 +61,7 @@ export type VideoItem = {
 export const companyVideo: VideoItem & { duration: string } = {
   slug: "conocenos",
   title: "Vinimos a evolucionar",
-  summary:
-    "De dónde venimos dentro de la Corporación Empresarial Eljuri, cómo trabajamos y las soluciones que desarrollamos.",
+  summary: "Video de presentación de Evoluth.",
   duration: "Video de 4 minutos",
   src: "/videos/conocenos.mp4",
   preview: "/videos/conocenos-preview.mp4",

@@ -35,7 +35,22 @@ export default function AstralShell({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const scene = createAstralScene(canvas, optionsRef.current);
+    /* Modo liviano (celulares y equipos modestos): menos puntos, menos
+       resolución interna y 30 cuadros por segundo. */
+    const low = document.documentElement.dataset.power === "low";
+    const base = optionsRef.current;
+    const scene = createAstralScene(
+      canvas,
+      low
+        ? {
+            ...base,
+            nodes: Math.round((base.nodes ?? 2400) * 0.4),
+            reach: (base.reach ?? 0.2) * 1.35,
+            dpr: 1,
+            maxFps: 30,
+          }
+        : base
+    );
     return () => scene.destroy();
   }, [signature]);
 

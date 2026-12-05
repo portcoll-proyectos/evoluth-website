@@ -43,6 +43,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee 52s linear infinite;
 }
 
@@ -594,6 +595,7 @@
 }
 
 .domain-hint {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -609,6 +611,19 @@
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
+}
+
+/* Onda del punto: escala y opacidad (no repinta, a diferencia de box-shadow). */
+.domain-hint::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: rgba(59, 167, 160, 0.5);
   animation: domain-ping 1.8s var(--ease-soft) infinite;
 }
 
@@ -895,12 +910,14 @@
 }
 
 @keyframes domain-ping {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(59, 167, 160, 0.5);
+  0% {
+    opacity: 1;
+    transform: scale(1);
   }
-  60% {
-    box-shadow: 0 0 0 8px rgba(59, 167, 160, 0);
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
   }
 }
 
@@ -987,9 +1004,13 @@
   }
 
   .domain-spoke.is-active,
-  .domain-node.is-active::after,
-  .domain-hint::before {
+  .domain-node.is-active::after {
     animation: none !important;
+  }
+
+  .domain-hint::after {
+    animation: none !important;
+    opacity: 0;
   }
 
   .domain-wheel-wrap,
@@ -1875,7 +1896,6 @@ main > .contact:last-child {
   fill: #6fd3cc;
   transform-box: fill-box;
   transform-origin: center;
-  animation: panel-net-pulse 3.6s ease-in-out var(--delay) infinite;
 }
 
 /* "Datos" que recorren algunas conexiones. */
@@ -1884,7 +1904,32 @@ main > .contact:last-child {
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-dasharray: 0.16 1;
+}
+
+/*
+ * Animar cientos de puntos SVG cuesta mucho: el navegador repinta cada
+ * cuadro sin ayuda de la tarjeta gráfica. Por eso solo se anima la red del
+ * panel abierto, la del panel bajo el cursor y la de Indicadores, y nunca
+ * en modo liviano (celulares y equipos modestos), donde queda fija.
+ */
+html:not([data-power="low"]) .product-panel.is-active .panel-net circle.is-hub,
+html:not([data-power="low"]) .deck-empty .panel-net circle.is-hub {
+  animation: panel-net-pulse 3.6s ease-in-out var(--delay) infinite;
+}
+
+html:not([data-power="low"]) .product-panel.is-active .panel-net line.is-flow,
+html:not([data-power="low"]) .deck-empty .panel-net line.is-flow {
   animation: panel-net-flow 4.2s linear var(--delay) infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-power="low"]) .product-panel:hover .panel-net circle.is-hub {
+    animation: panel-net-pulse 3.6s ease-in-out var(--delay) infinite;
+  }
+
+  html:not([data-power="low"]) .product-panel:hover .panel-net line.is-flow {
+    animation: panel-net-flow 4.2s linear var(--delay) infinite;
+  }
 }
 
 .product-panel.is-active .panel-net {
@@ -1919,9 +1964,9 @@ main > .contact:last-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel-net circle.is-hub,
-  .panel-net line.is-flow {
-    animation: none;
+  html .panel-net circle.is-hub,
+  html .panel-net line.is-flow {
+    animation: none !important;
   }
 
   .panel-net line.is-flow {

@@ -1085,3 +1085,10 @@ select {
     display: none;
   }
 }
+
+/* Secciones fuera de pantalla: sus animaciones CSS esperan (OffscreenPause). */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}

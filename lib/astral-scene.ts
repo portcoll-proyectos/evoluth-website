@@ -27,6 +27,8 @@ export type AstralSceneOptions = {
   seed?: number;
   paused?: boolean;
   dpr?: number;
+  /* Tope de cuadros por segundo (0 = sin tope). */
+  maxFps?: number;
 };
 
 type ResolvedOptions = Omit<Required<AstralSceneOptions>, "colors"> & {
@@ -74,6 +76,7 @@ const DEFAULTS: Required<AstralSceneOptions> = {
   seed: 0,
   paused: false,
   dpr: 2,
+  maxFps: 0,
 };
 
 function resolveOptions(input: AstralSceneOptions): ResolvedOptions {
@@ -108,6 +111,7 @@ function resolveOptions(input: AstralSceneOptions): ResolvedOptions {
     seed: input.seed ?? DEFAULTS.seed,
     paused: input.paused ?? DEFAULTS.paused,
     dpr: clamp(input.dpr ?? DEFAULTS.dpr, 1, 3),
+    maxFps: clamp(input.maxFps ?? DEFAULTS.maxFps, 0, 240),
   };
 }
 
@@ -430,6 +434,11 @@ export function createAstralScene(
 
   function loop(now: number) {
     if (!running) return;
+    /* Con tope de cuadros, se salta el cuadro si aún no toca dibujar. */
+    if (options.maxFps > 0 && now - lastFrame < 1000 / options.maxFps - 2) {
+      frame = requestAnimationFrame(loop);
+      return;
+    }
     const delta = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
     lastFrame = now;
     clock += delta;

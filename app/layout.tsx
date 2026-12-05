@@ -6,6 +6,7 @@ import "./pages.css";
 import "./intro.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollAnimations from "@/components/ScrollAnimations";
+import OffscreenPause from "@/components/OffscreenPause";
 import IntroLoader, { introBootScript } from "@/components/IntroLoader";
 
 const montserrat = localFont({
@@ -107,6 +108,7 @@ export default function RootLayout({
         <IntroLoader />
         <SmoothScroll />
         <ScrollAnimations />
+        <OffscreenPause />
         {children}
       </body>
     </html>

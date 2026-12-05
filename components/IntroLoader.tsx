@@ -21,8 +21,12 @@ const EXIT_TIME = 950;
 
 type Phase = "loading" | "leaving" | "done";
 
-/* Corre antes del primer pintado: marca que la entrada está activa. */
-export const introBootScript = `document.documentElement.setAttribute("data-intro","on");`;
+/*
+ * Corre antes del primer pintado: marca que la entrada está activa y, en
+ * celulares o equipos modestos, activa el modo liviano (data-power="low"):
+ * menos puntos en el globo y redes de productos sin animar.
+ */
+export const introBootScript = `(function(){var d=document.documentElement;d.setAttribute("data-intro","on");try{var n=navigator,low=matchMedia("(pointer: coarse)").matches||innerWidth<768||(n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=4;if(low)d.setAttribute("data-power","low")}catch(e){}})();`;
 
 export default function IntroLoader() {
   const [phase, setPhase] = useState<Phase>("loading");

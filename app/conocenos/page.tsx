@@ -8,10 +8,8 @@ import { site } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Conócenos",
   description:
-    "Quiénes somos, cómo trabajamos y el equipo detrás de Evoluth, la consultora de transformación digital de la Corporación Empresarial Eljuri.",
+    "Quiénes somos, de dónde venimos y cómo trabajamos: el video de presentación de Evoluth, la consultora de transformación digital de la Corporación Empresarial Eljuri.",
   alternates: { canonical: "/conocenos" },
-  /* Página oculta por ahora: sin enlaces ni indexación. */
-  robots: { index: false, follow: false },
 };
 
 const explore = [
@@ -44,7 +42,7 @@ export default function AboutPage() {
             grupo Eljuri.
           </>
         }
-        text="Tres videos cortos sobre quiénes somos, cómo trabajamos y el equipo detrás de cada proyecto."
+        text="De dónde venimos dentro de la Corporación Empresarial Eljuri, cómo trabajamos y las soluciones que desarrollamos."
       />
       <div className="page-hero-follow">
         <CompanyVideos showHead={false} />

@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Frameworks from "@/components/Frameworks";
 import Services from "@/components/Services";
 import Products from "@/components/Products";
+import CompanyVideos from "@/components/CompanyVideos";
 import CorporateValues from "@/components/CorporateValues";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -17,7 +18,7 @@ export default function Home() {
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <CorporateValues />
-        {/* Conócenos (<CompanyVideos />) oculto por ahora. */}
+        <CompanyVideos />
         <Services />
         <Frameworks />
         <Products />

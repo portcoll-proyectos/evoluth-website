@@ -1595,22 +1595,6 @@ main > .contact:last-child {
   color: var(--on-dark-muted);
 }
 
-/* Escritorio: video a la izquierda y capítulos en columna a la derecha. */
-@media (min-width: 1024px) {
-  .company-player {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(240px, 22vw, 300px);
-    gap: clamp(28px, 3.4vw, 48px);
-    align-items: end;
-  }
-
-  .company-player .company-chapters {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    margin: 0;
-  }
-}
-
 /* El recorte inicial lo pone GSAP; este es el estado final. */
 .company-stage {
   position: relative;
@@ -1620,21 +1604,6 @@ main > .contact:last-child {
   border-radius: 20px;
   background: var(--navy-950);
   clip-path: inset(0 round 20px);
-}
-
-.company-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  scale: 1.04;
-  transition:
-    opacity 700ms var(--ease-out-strong),
-    scale 1200ms var(--ease-out-strong);
-}
-
-.company-slide.is-active {
-  opacity: 1;
-  scale: 1;
 }
 
 .inline-video {
@@ -1651,8 +1620,8 @@ main > .contact:last-child {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding: clamp(18px, 2.6vw, 32px);
-  background: linear-gradient(to top, rgba(5, 10, 15, 0.7), transparent);
+  padding: clamp(48px, 6vw, 96px) clamp(18px, 2.6vw, 32px) clamp(18px, 2.6vw, 32px);
+  background: linear-gradient(to top, rgba(5, 10, 15, 0.82), rgba(5, 10, 15, 0.45) 55%, transparent);
   pointer-events: none;
 }
 
@@ -1661,17 +1630,15 @@ main > .contact:last-child {
 }
 
 .company-caption-title {
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  animation: company-caption 600ms var(--ease-out-strong) both;
 }
 
-@keyframes company-caption {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-  }
+.company-caption-meta {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--on-dark-muted);
 }
 
 .company-controls {
@@ -1707,65 +1674,15 @@ main > .contact:last-child {
   padding: 0 18px;
 }
 
-.company-chapters {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 32px);
-  margin: clamp(20px, 2.6vw, 30px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.company-chapter {
-  display: grid;
-  gap: 6px;
-  width: 100%;
-  padding: 0 0 4px;
-  border: 0;
-  background: none;
-  font: inherit;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
-}
-
-.company-chapter-track {
-  display: block;
-  height: 2px;
-  margin-bottom: 12px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.company-chapter-bar {
-  display: block;
-  height: 100%;
-  background: var(--accent-light);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.company-chapter-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
-  transition: color 200ms ease;
-}
-
-.company-chapter-summary {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--on-dark-soft);
-  transition: color 200ms ease;
-}
-
-.company-chapter.is-active .company-chapter-title {
-  color: #fff;
-}
-
-.company-chapter.is-active .company-chapter-summary {
-  color: var(--on-dark-muted);
+.company-control-primary {
+  height: 48px;
+  padding: 0 22px;
+  border-color: transparent;
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: 14px;
+  color: var(--navy-900);
 }
 
 /* ---------- Portada provisional de video ---------- */
@@ -2198,8 +2115,9 @@ html:not([data-power="low"]) .deck-empty .panel-net line.is-flow {
     background: rgba(255, 255, 255, 0.14);
   }
 
-  .company-chapter:not(.is-active):hover .company-chapter-title {
-    color: rgba(255, 255, 255, 0.85);
+  .company-control-primary:hover {
+    border-color: transparent;
+    background: var(--accent-light);
   }
 
   .video-dialog-close:hover {
@@ -2215,15 +2133,6 @@ html:not([data-power="low"]) .deck-empty .panel-net line.is-flow {
   .company-overlay {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .company-chapters {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .company-chapter:not(.is-active) .company-chapter-summary {
-    display: none;
   }
 
   /* Paneles apilados: cerrados son franjas, el abierto se despliega. */
@@ -2259,13 +2168,6 @@ html:not([data-power="low"]) .deck-empty .panel-net line.is-flow {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .company-slide,
-  .company-slide.is-active {
-    scale: none;
-    transition: opacity 300ms ease;
-  }
-
-  .company-caption-title,
   .video-dialog[open] {
     animation: none;
   }

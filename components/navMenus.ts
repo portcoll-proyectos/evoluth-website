@@ -13,7 +13,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
-  companyVideos,
   corporatePrinciples,
   corporateValues,
   products,
@@ -53,7 +52,7 @@ const valueIcons: Record<string, LucideIcon> = {
 const serviceIconList = services.map((service) => serviceIcons[service.icon]);
 
 /* Opciones ocultas por ahora; quitarlas de aquí las vuelve a mostrar. */
-const hiddenMenus = new Set<string>(["conocenos"]);
+const hiddenMenus = new Set<string>([]);
 
 const allMenus: MenuConfig[] = [
   {
@@ -93,7 +92,7 @@ const allMenus: MenuConfig[] = [
     page: "/conocenos",
     feature: {
       title: "Conoce Evoluth",
-      text: "Quiénes somos, cómo trabajamos y el equipo detrás de cada proyecto.",
+      text: "Quiénes somos, de dónde venimos y cómo trabajamos.",
       action: "Ir a Conócenos",
       icons: [PlayCircle, UsersRound, BarChart3],
     },
@@ -101,12 +100,12 @@ const allMenus: MenuConfig[] = [
       {
         label: "Videos",
         items: [
-          ...companyVideos.map((video) => ({
-            title: video.title,
-            text: video.summary,
-            href: `/conocenos#video-${video.slug}`,
+          {
+            title: "Video de presentación",
+            text: "Quiénes somos y cómo trabajamos, en 4 minutos.",
+            href: "/conocenos",
             icon: PlayCircle,
-          })),
+          },
           {
             title: "Evoluth en datos",
             text: "Desde cuándo trabajamos juntos y cuántos proyectos llevamos.",

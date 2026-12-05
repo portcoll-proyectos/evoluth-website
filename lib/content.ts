@@ -34,7 +34,7 @@ export const site = {
 export const nav = [
   /* `href` lleva a la sección del inicio; `page` es su página completa. */
   { label: "Trayectoria", href: "/#valores", page: "/valores" },
-  /* Conócenos oculto por ahora: { label: "Conócenos", href: "/#conocenos", page: "/conocenos" }, */
+  { label: "Conócenos", href: "/#conocenos", page: "/conocenos" },
   { label: "Transformación", href: "/#convergencia", page: "/transformacion" },
   { label: "Productos", href: "/#productos", page: "/productos" },
   /* Sin sección en el inicio: lleva directo a su página. */
@@ -57,23 +57,17 @@ export type VideoItem = {
   poster?: string;
 };
 
-export const companyVideos: VideoItem[] = [
-  {
-    slug: "quienes-somos",
-    title: "Quiénes somos",
-    summary: "Qué es Evoluth y por qué la Corporación decidió crearla.",
-  },
-  {
-    slug: "como-trabajamos",
-    title: "Cómo trabajamos",
-    summary: "Del diagnóstico al cambio que tu equipo puede sostener.",
-  },
-  {
-    slug: "nuestro-equipo",
-    title: "Nuestro equipo",
-    summary: "Las personas que acompañan cada proyecto.",
-  },
-];
+/* Video institucional de la sección Conócenos. */
+export const companyVideo: VideoItem & { duration: string } = {
+  slug: "conocenos",
+  title: "Vinimos a evolucionar",
+  summary:
+    "De dónde venimos dentro de la Corporación Empresarial Eljuri, cómo trabajamos y las soluciones que desarrollamos.",
+  duration: "Video de 4 minutos",
+  src: "/videos/conocenos.mp4",
+  preview: "/videos/conocenos-preview.mp4",
+  poster: "/videos/conocenos.webp",
+};
 
 export const products: VideoItem[] = [
   {

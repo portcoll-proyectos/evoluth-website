@@ -93,7 +93,7 @@ export default function Hero() {
                 Agenda un diagnóstico
                 <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
               </Link>
-              <Link href="#valores" className="btn btn-ghost btn-lg">
+              <Link href="#conocenos" className="btn btn-ghost btn-lg">
                 Conoce Evoluth
                 <ArrowDown size={17} strokeWidth={2} aria-hidden="true" />
               </Link>

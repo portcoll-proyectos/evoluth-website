@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -49,12 +49,51 @@ function scrollToSection(target: HTMLElement, smooth = true) {
   }
 }
 
+/*
+ * Si el clic viene del menú móvil, la página sigue bloqueada hasta que el
+ * menú se cierra: se espera a eso antes de desplazar.
+ */
+function afterMenuCloses(run: () => void) {
+  const html = document.documentElement;
+  if (!html.classList.contains("menu-open")) {
+    run();
+    return;
+  }
+  const observer = new MutationObserver(() => {
+    if (html.classList.contains("menu-open")) return;
+    observer.disconnect();
+    window.clearTimeout(fallback);
+    requestAnimationFrame(run);
+  });
+  observer.observe(html, { attributes: true, attributeFilter: ["class"] });
+  const fallback = window.setTimeout(() => observer.disconnect(), 2000);
+}
+
+/* Vuelve al comienzo de la página. */
+function scrollToTop() {
+  const lenis = getLenis();
+  if (lenis) lenis.scrollTo(0, { duration: 1.1, force: true });
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 export default function SmoothScroll() {
   const pathname = usePathname();
+  const startAtTop = useRef(false);
+
+  /* Lenis conserva la posición entre páginas: al cambiar de página por un
+     enlace, se vuelve arriba. */
+  useEffect(() => {
+    if (!startAtTop.current) return;
+    startAtTop.current = false;
+    if (window.location.hash) return;
+    getLenis()?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   /*
-   * Enlaces a una sección de esta misma página: se atienden antes que el
-   * Link de Next para que funcionen cada vez, aunque la URL ya tenga ese hash.
+   * Enlaces a una sección de esta misma página (y al inicio estando en él):
+   * se atienden antes que el Link de Next para que funcionen cada vez,
+   * aunque la URL ya tenga ese hash.
    */
   useEffect(() => {
     const onClickCapture = (event: MouseEvent) => {
@@ -71,6 +110,20 @@ export default function SmoothScroll() {
       const anchor = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href]");
       if (!anchor || anchor.target === "_blank" || anchor.classList.contains("skip-link")) return;
       const href = anchor.getAttribute("href") ?? "";
+
+      /* Logo e "Inicio" estando ya en el inicio: vuelve al comienzo. */
+      if (href === "/" && window.location.pathname === "/") {
+        event.preventDefault();
+        if (window.location.hash) window.history.replaceState(null, "", "/");
+        afterMenuCloses(scrollToTop);
+        return;
+      }
+
+      /* Enlace a otra página sin #: la nueva página empieza arriba. */
+      if (href.startsWith("/") && !href.includes("#") && href !== window.location.pathname) {
+        startAtTop.current = true;
+      }
+
       let hash: string | null = null;
       if (href.startsWith("#")) hash = href;
       else if (href.startsWith(`${window.location.pathname}#`)) hash = href.slice(window.location.pathname.length);
@@ -83,21 +136,7 @@ export default function SmoothScroll() {
       else window.history.pushState(null, "", hash);
       window.dispatchEvent(new HashChangeEvent("hashchange"));
 
-      /* Si el clic viene del menú móvil, la página sigue bloqueada hasta
-         que el menú se cierra: se espera a eso antes de desplazar. */
-      const html = document.documentElement;
-      if (!html.classList.contains("menu-open")) {
-        scrollToSection(target);
-        return;
-      }
-      const observer = new MutationObserver(() => {
-        if (html.classList.contains("menu-open")) return;
-        observer.disconnect();
-        window.clearTimeout(fallback);
-        requestAnimationFrame(() => scrollToSection(target));
-      });
-      observer.observe(html, { attributes: true, attributeFilter: ["class"] });
-      const fallback = window.setTimeout(() => observer.disconnect(), 2000);
+      afterMenuCloses(() => scrollToSection(target));
     };
     document.addEventListener("click", onClickCapture, true);
     return () => document.removeEventListener("click", onClickCapture, true);

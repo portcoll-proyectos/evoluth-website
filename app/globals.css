@@ -714,7 +714,7 @@ select {
   color: var(--on-dark-soft);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1200px) {
   .header-nav {
     display: flex;
   }

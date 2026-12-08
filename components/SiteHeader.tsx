@@ -11,6 +11,7 @@ import { navMenus } from "./navMenus";
 import BrandLogo from "@/components/BrandLogo";
 
 const mobileNav = [
+  { label: "Inicio", href: "/" },
   ...nav,
 ];
 
@@ -89,7 +90,7 @@ export default function SiteHeader() {
     };
 
     const onResize = () => {
-      if (window.innerWidth >= 960) setOpen(false);
+      if (window.innerWidth >= 1200) setOpen(false);
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -125,6 +126,13 @@ export default function SiteHeader() {
           </Link>
 
           <nav className="header-nav" aria-label="Navegación principal">
+            <Link
+              href="/"
+              className={`header-nav-link${pathname === "/" ? " is-current" : ""}`}
+              aria-current={pathname === "/" ? "page" : undefined}
+            >
+              Inicio
+            </Link>
             {navMenus.map((menu) => (
               <NavMenu key={menu.id} menu={menu} />
             ))}

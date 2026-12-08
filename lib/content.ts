@@ -144,13 +144,15 @@ export const products: VideoItem[] = [
 ];
 
 /*
- * Presentación de Indicadores. Cada diapositiva se exporta del PowerPoint
- * como imagen en /public/indicadores (por ejemplo
- * "/indicadores/diapositiva-01.webp"). Sin diapositivas se ve una portada.
+ * Presentación de Indicadores. Puede ser una presentación web interactiva
+ * (`html`, un archivo en /public/indicadores) o imágenes exportadas del
+ * PowerPoint (`slides`). Sin ninguna de las dos se ve una portada.
  */
 export type Deck = {
   title: string;
   slides: string[];
+  /* Presentación web interactiva; tiene prioridad sobre `slides`. */
+  html?: string;
   /* Opcional: PDF para descargar la presentación completa. */
   pdf?: string;
 };
@@ -158,6 +160,7 @@ export type Deck = {
 export const indicatorsDeck: Deck = {
   title: "Evoluth en indicadores",
   slides: [],
+  html: "/indicadores/presentacion.html",
 };
 
 export const frameworks = [

@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  ExternalLink,
   Maximize2,
   Minimize2,
 } from "lucide-react";
@@ -17,6 +18,73 @@ import PanelNetwork from "./PanelNetwork";
  * completa. Sin diapositivas, muestra una portada de marca.
  */
 export default function DeckViewer({ deck }: { deck: Deck }) {
+  if (deck.html) return <DeckFrame deck={deck} src={deck.html} />;
+  return <DeckSlides deck={deck} />;
+}
+
+/*
+ * Presentación web interactiva dentro de un marco 16:9. Ella misma maneja
+ * sus diapositivas (flechas, teclado, menú); aquí solo se agregan pantalla
+ * completa y la opción de abrirla aparte.
+ */
+function DeckFrame({ deck, src }: { deck: Deck; src: string }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onChange = () =>
+      setFullscreen(document.fullscreenElement === stageRef.current);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void stage.requestFullscreen?.().catch(() => undefined);
+  };
+
+  return (
+    <div className="deck">
+      <div
+        ref={stageRef}
+        className={`deck-stage deck-stage-frame${fullscreen ? " is-fullscreen" : ""}`}
+      >
+        <iframe
+          className="deck-frame"
+          src={src}
+          title={deck.title}
+          allow="fullscreen"
+          allowFullScreen
+          loading="lazy"
+        />
+      </div>
+
+      <div className="deck-bar">
+        <p className="deck-hint">
+          Haz clic en la presentación y usa las flechas del teclado para avanzar.
+        </p>
+        <div className="deck-actions">
+          <a className="deck-action" href={src} target="_blank" rel="noopener">
+            <ExternalLink size={16} strokeWidth={1.8} aria-hidden="true" />
+            Abrir en otra pestaña
+          </a>
+          <button type="button" className="deck-action" onClick={toggleFullscreen}>
+            {fullscreen ? (
+              <Minimize2 size={16} strokeWidth={1.8} aria-hidden="true" />
+            ) : (
+              <Maximize2 size={16} strokeWidth={1.8} aria-hidden="true" />
+            )}
+            {fullscreen ? "Salir de pantalla completa" : "Pantalla completa"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DeckSlides({ deck }: { deck: Deck }) {
   const total = deck.slides.length;
   const [index, setIndex] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);

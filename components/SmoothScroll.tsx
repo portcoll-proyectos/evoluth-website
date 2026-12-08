@@ -1,16 +1,151 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { setLenis } from "@/lib/lenis";
+import { getLenis, setLenis } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HEADER_OFFSET = -84;
 
+/*
+ * Destinos que son secciones completas (#contacto, #conocenos...). Los
+ * enlaces internos de menús (#servicio-..., #producto-...) los atienden sus
+ * propios componentes.
+ */
+function sectionFromHash(hash: string): HTMLElement | null {
+  if (!/^#[\w-]+$/.test(hash)) return null;
+  const target = document.getElementById(hash.slice(1));
+  return target?.tagName === "SECTION" ? target : null;
+}
+
+/*
+ * Lleva a la sección. Antes recalcula las alturas (los bloques fijados con
+ * ScrollTrigger alargan la página) y al terminar corrige si algo se movió.
+ */
+function scrollToSection(target: HTMLElement, smooth = true) {
+  const lenis = getLenis();
+  ScrollTrigger.refresh();
+  if (!lenis) {
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+    return;
+  }
+  lenis.resize();
+  /* Lenis ya respeta el scroll-margin-top de la sección (alto del header). */
+  const settle = () => {
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    if (Math.abs(target.getBoundingClientRect().top - margin) > 4) {
+      lenis.scrollTo(target, { immediate: true, force: true });
+    }
+  };
+  if (smooth) {
+    lenis.scrollTo(target, { duration: 1.1, force: true, onComplete: settle });
+  } else {
+    lenis.scrollTo(target, { immediate: true, force: true });
+    window.setTimeout(settle, 120);
+  }
+}
+
 export default function SmoothScroll() {
+  const pathname = usePathname();
+
+  /*
+   * Enlaces a una sección de esta misma página: se atienden antes que el
+   * Link de Next para que funcionen cada vez, aunque la URL ya tenga ese hash.
+   */
+  useEffect(() => {
+    const onClickCapture = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const anchor = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href]");
+      if (!anchor || anchor.target === "_blank" || anchor.classList.contains("skip-link")) return;
+      const href = anchor.getAttribute("href") ?? "";
+      let hash: string | null = null;
+      if (href.startsWith("#")) hash = href;
+      else if (href.startsWith(`${window.location.pathname}#`)) hash = href.slice(window.location.pathname.length);
+      if (!hash) return;
+      const target = sectionFromHash(hash);
+      if (!target) return;
+
+      event.preventDefault();
+      if (window.location.hash === hash) window.history.replaceState(null, "", hash);
+      else window.history.pushState(null, "", hash);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+
+      /* Si el clic viene del menú móvil, la página sigue bloqueada hasta
+         que el menú se cierra: se espera a eso antes de desplazar. */
+      const html = document.documentElement;
+      if (!html.classList.contains("menu-open")) {
+        scrollToSection(target);
+        return;
+      }
+      const observer = new MutationObserver(() => {
+        if (html.classList.contains("menu-open")) return;
+        observer.disconnect();
+        window.clearTimeout(fallback);
+        requestAnimationFrame(() => scrollToSection(target));
+      });
+      observer.observe(html, { attributes: true, attributeFilter: ["class"] });
+      const fallback = window.setTimeout(() => observer.disconnect(), 2000);
+    };
+    document.addEventListener("click", onClickCapture, true);
+    return () => document.removeEventListener("click", onClickCapture, true);
+  }, []);
+
+  /*
+   * Al llegar desde otra página (o al recargar) con #seccion en la URL, se
+   * baja a ella cuando la página ya tiene sus alturas finales.
+   */
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!sectionFromHash(hash)) return;
+    let cancelled = false;
+    const timers: number[] = [];
+    const go = () => {
+      if (cancelled) return;
+      const fontsReady = document.fonts?.ready ?? Promise.resolve();
+      void fontsReady.then(() => {
+        timers.push(
+          window.setTimeout(() => {
+            const target = sectionFromHash(window.location.hash);
+            if (!cancelled && target) scrollToSection(target, false);
+          }, 250)
+        );
+      });
+    };
+    const html = document.documentElement;
+    if (html.hasAttribute("data-intro")) {
+      /* Primero termina la pantalla de entrada. */
+      const observer = new MutationObserver(() => {
+        if (html.hasAttribute("data-intro")) return;
+        observer.disconnect();
+        go();
+      });
+      observer.observe(html, { attributes: true, attributeFilter: ["data-intro"] });
+      return () => {
+        cancelled = true;
+        observer.disconnect();
+        timers.forEach(clearTimeout);
+      };
+    }
+    go();
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
